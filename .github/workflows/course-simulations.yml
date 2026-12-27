@@ -1,0 +1,21 @@
+name: The Daily Path simulations
+
+on:
+  push:
+    paths:
+      - "course/**"
+      - ".github/workflows/course-simulations.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  course-simulations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run data, canon, coverage and browser-interaction simulations
+        run: node course/tests/simulations.cjs
