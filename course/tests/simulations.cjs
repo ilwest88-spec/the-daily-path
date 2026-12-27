@@ -70,7 +70,7 @@ check('Browser interaction simulation: load, navigate, complete, bookmark, journ
  const tabs=['today','journey','journal','reviews'].map(tab=>{const e=new El();e.dataset.tab=tab;return e;});
  const document={getElementById:id=>{if(!elements.has(id))elements.set(id,new El(id));return elements.get(id);},querySelectorAll:s=>s==='.tab'?tabs:[],createElement:()=>new El()};
  const files={'data/lessons.json':lessons,'data/weekly_reviews.json':weekly,'data/monthly_reviews.json':monthly,'data/kabbalah_glossary.json':glossary,'data/catholic_books.json':books};
- const context={document,localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=v},fetch:p=>Promise.resolve({json:()=>Promise.resolve(files[p])}),window:{scrollTo(){}},Intl,Date,Math,JSON,Promise,Set,Object,Array,String,Number,console,setTimeout:()=>0};
+ const context={document,localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=v},fetch:p=>Promise.resolve({json:()=>Promise.resolve(files[p])}),window:{scrollTo(){}},navigator:{},Intl,Date,Math,JSON,Promise,Set,Object,Array,String,Number,console,setTimeout:()=>0};
  vm.runInNewContext(app,context);
  await new Promise(resolve=>setImmediate(resolve));
  assert.equal(elements.get('lesson-title').textContent,lessons[0].title);
