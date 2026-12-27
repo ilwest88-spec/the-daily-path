@@ -1,0 +1,659 @@
+[
+  {
+    "book": "Genesis",
+    "chapters": 50,
+    "testament": "Old Testament",
+    "theme": "creation, human dignity, sin, promise and covenant",
+    "genre": "primeval history and ancestral narratives",
+    "catholic_connection": "God creates freely; humanity is made in God's image and called to stewardship. The promises to Abraham begin the covenant story that unfolds through Israel and reaches its Christian fulfilment in Christ.",
+    "catechism_reference": "CCC 279–324; 355–421; 59–64"
+  },
+  {
+    "book": "Exodus",
+    "chapters": 40,
+    "testament": "Old Testament",
+    "theme": "liberation, covenant, worship and God's presence",
+    "genre": "deliverance narrative, covenant law and sanctuary instructions",
+    "catholic_connection": "The Exodus becomes a foundational pattern of salvation: God hears the oppressed, liberates Israel and forms a covenant people. Christian tradition reads the Passover in light of Christ's Paschal Mystery.",
+    "catechism_reference": "CCC 62; 1093–1095; 1362–1367"
+  },
+  {
+    "book": "Leviticus",
+    "chapters": 27,
+    "testament": "Old Testament",
+    "theme": "holiness, sacrifice, priesthood and communal life",
+    "genre": "ritual, priestly and holiness legislation",
+    "catholic_connection": "The laws teach Israel to approach the holy God with reverence and to order communal life around worship, justice and holiness. Read them in their covenant setting, not as a direct replacement for the New Covenant.",
+    "catechism_reference": "CCC 577–582; 1961–1964; 2099–2100"
+  },
+  {
+    "book": "Numbers",
+    "chapters": 36,
+    "testament": "Old Testament",
+    "theme": "pilgrimage, trust, rebellion and divine fidelity",
+    "genre": "wilderness narrative interwoven with legal material",
+    "catholic_connection": "The wilderness exposes fear and infidelity, yet God continues to guide and sustain the people. Christian readers may see a pattern of pilgrimage without erasing Israel's own story.",
+    "catechism_reference": "CCC 2575; 1094; 1816"
+  },
+  {
+    "book": "Deuteronomy",
+    "chapters": 34,
+    "testament": "Old Testament",
+    "theme": "remembering, covenant love and choosing life",
+    "genre": "Moses' covenant speeches and law",
+    "catholic_connection": "Deuteronomy calls Israel to remember God's acts and respond with whole-hearted love. Jesus draws on its command to love God, placing it at the centre of Christian moral life.",
+    "catechism_reference": "CCC 2052–2055; 2083; 2196"
+  },
+  {
+    "book": "Joshua",
+    "chapters": 24,
+    "testament": "Old Testament",
+    "theme": "promise, land, courage and covenant fidelity",
+    "genre": "conquest and settlement traditions",
+    "catholic_connection": "Read this difficult book in its ancient literary and theological setting. It is not a template for modern violence or territorial claims. Attend to covenant, memory and the moral difficulty of the text.",
+    "catechism_reference": "CCC 839; 2307–2317"
+  },
+  {
+    "book": "Judges",
+    "chapters": 21,
+    "testament": "Old Testament",
+    "theme": "cycles of infidelity, leadership and mercy",
+    "genre": "cyclical narratives of Israel's judges",
+    "catholic_connection": "The recurring cycle shows the cost of abandoning covenant responsibility and the need for faithful leadership. Avoid treating the violence or conduct of every judge as morally exemplary.",
+    "catechism_reference": "CCC 1865–1869; 1897–1904"
+  },
+  {
+    "book": "Ruth",
+    "chapters": 4,
+    "testament": "Old Testament",
+    "theme": "loyalty, providence, welcome and family redemption",
+    "genre": "short ancestral narrative set in the time of the judges",
+    "catholic_connection": "Ruth's fidelity and the welcome shown by Boaz reveal steadfast love across social and ethnic boundaries. The story also contributes to the ancestry of David.",
+    "catechism_reference": "CCC 1822–1829; 1939–1942"
+  },
+  {
+    "book": "1 Samuel",
+    "chapters": 31,
+    "testament": "Old Testament",
+    "theme": "prayer, kingship, discernment and obedience",
+    "genre": "Samuel, Saul and the rise of David",
+    "catholic_connection": "The transition to monarchy raises questions about power and faithful leadership. The narrative distinguishes outward appearance from the heart and does not idealise every action of its characters.",
+    "catechism_reference": "CCC 2578; 1897–1904; 2234–2246"
+  },
+  {
+    "book": "2 Samuel",
+    "chapters": 24,
+    "testament": "Old Testament",
+    "theme": "David, covenant, power, sin and repentance",
+    "genre": "David's reign and its crises",
+    "catholic_connection": "God's covenant with David is central to biblical messianic hope. The account also exposes the damage caused by abuse of power and the need for repentance and justice.",
+    "catechism_reference": "CCC 436; 706; 2579"
+  },
+  {
+    "book": "1 Kings",
+    "chapters": 22,
+    "testament": "Old Testament",
+    "theme": "wisdom, temple, divided loyalty and prophetic witness",
+    "genre": "Solomon's reign and the divided kingdom",
+    "catholic_connection": "Solomon's temple becomes a major sign of worship, while the divided kingdom shows the consequences of idolatry and injustice. Wisdom is a gift to be lived, not merely admired.",
+    "catechism_reference": "CCC 2580; 2084–2141"
+  },
+  {
+    "book": "2 Kings",
+    "chapters": 25,
+    "testament": "Old Testament",
+    "theme": "prophetic warning, exile and hope",
+    "genre": "history of the divided kingdoms through the fall of Jerusalem",
+    "catholic_connection": "The book interprets national catastrophe through covenant responsibility and prophetic warning. It should not be used to claim that every personal hardship is punishment for an individual's sin.",
+    "catechism_reference": "CCC 708; 710; 1868"
+  },
+  {
+    "book": "1 Chronicles",
+    "chapters": 29,
+    "testament": "Old Testament",
+    "theme": "worship, memory, David and the people of God",
+    "genre": "genealogies and a theological retelling of David's reign",
+    "catholic_connection": "The genealogies preserve communal identity; the account highlights worship and the organisation of the people around God's covenant. Memory becomes a source of responsibility.",
+    "catechism_reference": "CCC 1093–1095; 1322–1419"
+  },
+  {
+    "book": "2 Chronicles",
+    "chapters": 36,
+    "testament": "Old Testament",
+    "theme": "temple, reform, prayer and return",
+    "genre": "a theological history focused on Judah, temple and exile",
+    "catholic_connection": "The Chronicler highlights worship, reform and the possibility of return. Its theological perspective is one voice within Scripture and should be read alongside the other historical books.",
+    "catechism_reference": "CCC 1093–1095; 2585–2589"
+  },
+  {
+    "book": "Ezra",
+    "chapters": 10,
+    "testament": "Old Testament",
+    "theme": "return, Scripture, worship and communal renewal",
+    "genre": "post-exilic restoration narratives",
+    "catholic_connection": "The return from exile centres on rebuilding worship and renewing communal identity. Read the difficult boundary passages carefully in their ancient context, without turning them into modern ethnic exclusion.",
+    "catechism_reference": "CCC 1093–1095; 1200–1209"
+  },
+  {
+    "book": "Nehemiah",
+    "chapters": 13,
+    "testament": "Old Testament",
+    "theme": "rebuilding, leadership, justice and covenant renewal",
+    "genre": "memoir and restoration narrative",
+    "catholic_connection": "Rebuilding walls is paired with reform, public reading of Scripture and concern for the poor. Leadership is measured by service and justice, not status alone.",
+    "catechism_reference": "CCC 1939–1942; 2443–2449"
+  },
+  {
+    "book": "Tobit",
+    "chapters": 14,
+    "testament": "Old Testament",
+    "theme": "providence, family, prayer, healing and almsgiving",
+    "genre": "diaspora wisdom narrative with angelic guidance",
+    "catholic_connection": "Tobit teaches fidelity in exile, reverence within family life, prayer, almsgiving and trust in providence. Its angelic narrative is theological storytelling, not a manual for predicting the future.",
+    "catechism_reference": "CCC 2214–2233; 2447; 328–336"
+  },
+  {
+    "book": "Judith",
+    "chapters": 16,
+    "testament": "Old Testament",
+    "theme": "courage, prayer, deliverance and faithful resistance",
+    "genre": "Jewish deliverance narrative with stylised historical features",
+    "catholic_connection": "Judith's courage is rooted in prayer and trust in God. Read the narrative as a theological story of deliverance, not as an endorsement of deception or violence in ordinary life.",
+    "catechism_reference": "CCC 1808; 1816; 2570–2573"
+  },
+  {
+    "book": "Esther",
+    "chapters": 16,
+    "testament": "Old Testament",
+    "theme": "providence, courage, identity and intercession",
+    "genre": "court narrative; Catholic text includes Greek additions",
+    "catholic_connection": "The Catholic form includes prayers and other Greek additions that make explicit the religious dimension. The story explores courage, communal solidarity and providence amid political danger.",
+    "catechism_reference": "CCC 2634–2636; 2577"
+  },
+  {
+    "book": "1 Maccabees",
+    "chapters": 16,
+    "testament": "Old Testament",
+    "theme": "religious freedom, resistance, martyrdom and fidelity",
+    "genre": "historical narrative of the Maccabean revolt",
+    "catholic_connection": "The book remembers resistance to forced religious assimilation and the cost of fidelity. Its ancient political setting must not be used to justify contemporary religious violence.",
+    "catechism_reference": "CCC 2104–2109; 2473–2474"
+  },
+  {
+    "book": "2 Maccabees",
+    "chapters": 15,
+    "testament": "Old Testament",
+    "theme": "martyrdom, resurrection hope, prayer and mercy",
+    "genre": "theological history of persecution and temple rededication",
+    "catholic_connection": "This book is important for Catholic teaching on resurrection hope and prayer for the dead. It presents courage under persecution and the hope that death does not defeat God's justice.",
+    "catechism_reference": "CCC 988–1019; 1030–1032; 958"
+  },
+  {
+    "book": "Job",
+    "chapters": 42,
+    "testament": "Old Testament",
+    "theme": "suffering, integrity, lament and the limits of explanation",
+    "genre": "wisdom dialogue and poetic disputation",
+    "catholic_connection": "Job challenges simplistic explanations of suffering. The book gives space to lament and insists that human beings cannot reduce God's wisdom to a formula.",
+    "catechism_reference": "CCC 309–314; 1500–1505; 2635"
+  },
+  {
+    "book": "Psalms",
+    "chapters": 150,
+    "testament": "Old Testament",
+    "theme": "prayer, praise, lament, repentance and trust",
+    "genre": "poetry and prayer used in Israel's worship and the Church's liturgy",
+    "catholic_connection": "The Psalms give language to the full range of human prayer. Christians pray them with Christ and the Church, while respecting their original voice within Israel's worship.",
+    "catechism_reference": "CCC 2585–2589; 2590–2597; 2626–2643"
+  },
+  {
+    "book": "Proverbs",
+    "chapters": 31,
+    "testament": "Old Testament",
+    "theme": "wisdom, speech, work, justice and self-mastery",
+    "genre": "collections of practical wisdom sayings",
+    "catholic_connection": "Proverbs trains moral perception through concise sayings. Individual proverbs are generally observations of wisdom, not unconditional promises that every situation will unfold the same way.",
+    "catechism_reference": "CCC 1803–1809; 1830–1832; 2464–2513"
+  },
+  {
+    "book": "Ecclesiastes",
+    "chapters": 12,
+    "testament": "Old Testament",
+    "theme": "mortality, limits, work and the gift of the present",
+    "genre": "wisdom reflection on life's apparent vanities",
+    "catholic_connection": "Ecclesiastes honestly confronts mortality and the limits of human achievement. Its realism can deepen gratitude without collapsing into despair or simplistic optimism.",
+    "catechism_reference": "CCC 1006–1014; 1720–1724"
+  },
+  {
+    "book": "Song of Songs",
+    "chapters": 8,
+    "testament": "Old Testament",
+    "theme": "love, desire, beauty and covenant fidelity",
+    "genre": "poetic love dialogue",
+    "catholic_connection": "The poem celebrates human love and embodied beauty. Jewish and Christian traditions have also read it allegorically, but its human poetry should not be erased.",
+    "catechism_reference": "CCC 1601–1605; 2331–2347"
+  },
+  {
+    "book": "Wisdom",
+    "chapters": 19,
+    "testament": "Old Testament",
+    "theme": "justice, immortality, wisdom and God's providence",
+    "genre": "Hellenistic Jewish wisdom literature",
+    "catholic_connection": "Wisdom speaks from a Jewish world engaging Greek language and ideas. It develops themes of righteousness, immortality and divine wisdom that resonate with Christian hope.",
+    "catechism_reference": "CCC 988–1019; 216–221; 295–301"
+  },
+  {
+    "book": "Sirach",
+    "chapters": 51,
+    "testament": "Old Testament",
+    "theme": "wisdom, friendship, speech, family and reverence",
+    "genre": "Jewish wisdom instruction attributed to Ben Sira",
+    "catholic_connection": "Sirach offers practical moral teaching rooted in reverence for God and Israel's tradition. Its sayings invite careful application rather than mechanical rule-following.",
+    "catechism_reference": "CCC 1803–1809; 1822–1829; 2214–2233"
+  },
+  {
+    "book": "Isaiah",
+    "chapters": 66,
+    "testament": "Old Testament",
+    "theme": "holiness, justice, consolation, servant and messianic hope",
+    "genre": "prophetic collection spanning several historical settings",
+    "catholic_connection": "Isaiah joins worship with justice and announces both judgment and consolation. Christian readings see fulfilment in Christ while recognising the text's meaning for Israel.",
+    "catechism_reference": "CCC 522–524; 711–716; 601"
+  },
+  {
+    "book": "Jeremiah",
+    "chapters": 52,
+    "testament": "Old Testament",
+    "theme": "calling, covenant, lament, judgment and new heart",
+    "genre": "prophetic ministry around Judah's final decades and exile",
+    "catholic_connection": "Jeremiah's laments reveal the cost of prophetic fidelity. The promise of a new covenant becomes important in Christian interpretation, without cancelling God's covenant with Israel.",
+    "catechism_reference": "CCC 64; 715; 1965–1974"
+  },
+  {
+    "book": "Lamentations",
+    "chapters": 5,
+    "testament": "Old Testament",
+    "theme": "grief, memory, confession and hope",
+    "genre": "five poetic laments after Jerusalem's destruction",
+    "catholic_connection": "Lamentations refuses to hide grief. Its prayers teach that faith can speak honestly from devastation while still seeking God's mercy.",
+    "catechism_reference": "CCC 1500–1505; 2635"
+  },
+  {
+    "book": "Baruch",
+    "chapters": 6,
+    "testament": "Old Testament",
+    "theme": "repentance, wisdom, exile and hope",
+    "genre": "diaspora text combining prayer, wisdom and prophetic encouragement; chapter 6 is the Letter of Jeremiah",
+    "catholic_connection": "Baruch gathers confession, wisdom and hope for a displaced people. The Letter of Jeremiah warns against idolatry and misplaced trust in human-made objects.",
+    "catechism_reference": "CCC 2084–2141; 1093–1095"
+  },
+  {
+    "book": "Ezekiel",
+    "chapters": 48,
+    "testament": "Old Testament",
+    "theme": "God's glory, responsibility, purification and new life",
+    "genre": "prophetic visions and symbolic actions during the exile",
+    "catholic_connection": "Ezekiel's vivid imagery addresses a community in crisis. The visions of a new heart and restored life are central to biblical hope and Christian reflection on renewal.",
+    "catechism_reference": "CCC 715; 716; 1430–1433"
+  },
+  {
+    "book": "Daniel",
+    "chapters": 14,
+    "testament": "Old Testament",
+    "theme": "faith under empire, wisdom, deliverance and resurrection",
+    "genre": "court tales and apocalyptic visions; Catholic text includes Susanna and Bel and the Dragon",
+    "catholic_connection": "Daniel combines stories of fidelity with symbolic visions. Catholic editions include the Prayer of Azariah, Song of the Three Young Men, Susanna and Bel and the Dragon. Apocalyptic symbols are not calendars for predicting dates.",
+    "catechism_reference": "CCC 992–1004; 1038–1041"
+  },
+  {
+    "book": "Hosea",
+    "chapters": 14,
+    "testament": "Old Testament",
+    "theme": "covenant love, infidelity, mercy and return",
+    "genre": "prophetic marriage imagery and calls to repentance",
+    "catholic_connection": "Hosea uses painful marital imagery to speak about covenant infidelity and divine mercy. Handle the metaphor carefully; it must never be used to excuse abuse.",
+    "catechism_reference": "CCC 604–605; 1846–1848"
+  },
+  {
+    "book": "Joel",
+    "chapters": 3,
+    "testament": "Old Testament",
+    "theme": "repentance, the day of the Lord and the Spirit",
+    "genre": "short prophetic book with communal lament and promise",
+    "catholic_connection": "Joel moves from communal crisis to repentance and hope. Its promise of the Spirit is echoed in Acts, where Christian tradition sees its fulfilment at Pentecost.",
+    "catechism_reference": "CCC 696; 731–732"
+  },
+  {
+    "book": "Amos",
+    "chapters": 9,
+    "testament": "Old Testament",
+    "theme": "justice, worship, exploitation and accountability",
+    "genre": "prophetic oracles against injustice and false security",
+    "catholic_connection": "Amos insists that worship cannot be separated from justice. Religious performance does not excuse exploitation of the poor.",
+    "catechism_reference": "CCC 1939–1942; 2443–2449"
+  },
+  {
+    "book": "Obadiah",
+    "chapters": 1,
+    "testament": "Old Testament",
+    "theme": "pride, violence and accountability among nations",
+    "genre": "short prophetic oracle concerning Edom and Jerusalem",
+    "catholic_connection": "Obadiah condemns opportunism and violence against a vulnerable neighbour. Its ancient national setting should not be turned into hostility toward modern peoples.",
+    "catechism_reference": "CCC 1939–1942; 2302–2306"
+  },
+  {
+    "book": "Jonah",
+    "chapters": 4,
+    "testament": "Old Testament",
+    "theme": "mercy, prejudice, mission and God's compassion",
+    "genre": "satirical prophetic narrative",
+    "catholic_connection": "Jonah challenges narrow ideas about who deserves mercy. Its literary humour and irony matter; it is not simply a travel diary or a lesson in personal success.",
+    "catechism_reference": "CCC 839; 604–605; 1825"
+  },
+  {
+    "book": "Micah",
+    "chapters": 7,
+    "testament": "Old Testament",
+    "theme": "justice, humility, leadership and hope",
+    "genre": "prophetic critique and promise",
+    "catholic_connection": "Micah joins justice, covenant faithfulness and humility. Its vision of peace and its Bethlehem oracle become important in Christian reading.",
+    "catechism_reference": "CCC 1807; 2401–2449; 522–524"
+  },
+  {
+    "book": "Nahum",
+    "chapters": 3,
+    "testament": "Old Testament",
+    "theme": "oppression, judgment and the fall of empire",
+    "genre": "poetic oracle against Nineveh",
+    "catholic_connection": "Nahum speaks from a world oppressed by imperial violence. Read its judgment poetry in context; do not turn it into permission for personal revenge.",
+    "catechism_reference": "CCC 2302–2306; 1939–1942"
+  },
+  {
+    "book": "Habakkuk",
+    "chapters": 3,
+    "testament": "Old Testament",
+    "theme": "honest questions, justice and trust",
+    "genre": "prophetic dialogue and prayer",
+    "catholic_connection": "Habakkuk brings difficult questions to God rather than pretending injustice is easy to understand. Faith is expressed as trust amid unresolved circumstances.",
+    "catechism_reference": "CCC 2734–2737; 1816"
+  },
+  {
+    "book": "Zephaniah",
+    "chapters": 3,
+    "testament": "Old Testament",
+    "theme": "the day of the Lord, purification and humble hope",
+    "genre": "prophetic warning and promise",
+    "catholic_connection": "Zephaniah warns against complacency and offers hope to the humble. Judgment language must be read within its prophetic setting and call to conversion.",
+    "catechism_reference": "CCC 678–682; 1430–1433"
+  },
+  {
+    "book": "Haggai",
+    "chapters": 2,
+    "testament": "Old Testament",
+    "theme": "priorities, worship and rebuilding",
+    "genre": "post-exilic prophetic encouragement",
+    "catholic_connection": "Haggai asks a displaced community to reconsider its priorities and rebuild worship. The lesson is about rightly ordered responsibility, not a guarantee of material prosperity.",
+    "catechism_reference": "CCC 2095–2100; 1093–1095"
+  },
+  {
+    "book": "Zechariah",
+    "chapters": 14,
+    "testament": "Old Testament",
+    "theme": "restoration, kingship, purification and hope",
+    "genre": "post-exilic visions and oracles",
+    "catholic_connection": "Zechariah combines symbolic visions with hope for Jerusalem. Christian readings connect some images with Jesus, while preserving the original post-exilic setting.",
+    "catechism_reference": "CCC 522–524; 711–716"
+  },
+  {
+    "book": "Malachi",
+    "chapters": 4,
+    "testament": "Old Testament",
+    "theme": "faithful worship, covenant, justice and preparation",
+    "genre": "post-exilic prophetic disputes about worship and fidelity",
+    "catholic_connection": "Malachi challenges careless worship and injustice. Its closing expectation of a messenger prepares a canonical bridge to the Gospel tradition.",
+    "catechism_reference": "CCC 522–524; 2099–2100"
+  },
+  {
+    "book": "Matthew",
+    "chapters": 28,
+    "testament": "New Testament",
+    "theme": "Jesus the Messiah, kingdom, discipleship and Church",
+    "genre": "Gospel structured around Jesus' teaching and deeds",
+    "catholic_connection": "Matthew presents Jesus as fulfilment of Israel's Scriptures and teacher of the kingdom. Read fulfilment as continuity and completion, not contempt for Judaism.",
+    "catechism_reference": "CCC 422–682; 577–582; 541–556"
+  },
+  {
+    "book": "Mark",
+    "chapters": 16,
+    "testament": "New Testament",
+    "theme": "the suffering Messiah, discipleship and the cross",
+    "genre": "fast-paced Gospel focused on Jesus' deeds and passion",
+    "catholic_connection": "Mark repeatedly asks whether disciples understand the identity of Jesus. The cross overturns triumphal ideas of power and calls for faithful service.",
+    "catechism_reference": "CCC 571–618; 595–623"
+  },
+  {
+    "book": "Luke",
+    "chapters": 24,
+    "testament": "New Testament",
+    "theme": "mercy, prayer, the poor and the journey to Jerusalem",
+    "genre": "Gospel emphasising salvation history and the universal reach of mercy",
+    "catholic_connection": "Luke highlights God's mercy, the poor, women, prayer and the work of the Spirit. Its stories invite concrete hospitality and conversion.",
+    "catechism_reference": "CCC 543–546; 2443–2449; 2598–2622"
+  },
+  {
+    "book": "John",
+    "chapters": 21,
+    "testament": "New Testament",
+    "theme": "the Word made flesh, signs, love and eternal life",
+    "genre": "theological Gospel organised around signs and extended discourses",
+    "catholic_connection": "John presents Jesus as the incarnate Word and invites faith that becomes life. Its symbolic language should be read with attention to the whole Gospel.",
+    "catechism_reference": "CCC 456–483; 606–618; 1322–1419"
+  },
+  {
+    "book": "Acts",
+    "chapters": 28,
+    "testament": "New Testament",
+    "theme": "the Holy Spirit, mission, Church and witness",
+    "genre": "narrative of the early Church's mission",
+    "catholic_connection": "Acts portrays the Spirit guiding the Church across cultural boundaries. The community's prayer, teaching, fellowship and service remain important patterns for Christian life.",
+    "catechism_reference": "CCC 731–747; 849–856; 857–865"
+  },
+  {
+    "book": "Romans",
+    "chapters": 16,
+    "testament": "New Testament",
+    "theme": "grace, faith, sin, new life and the Church",
+    "genre": "Paul's sustained theological letter to the Christians in Rome",
+    "catholic_connection": "Romans explains salvation as God's gift in Christ and explores the life that flows from grace. Read faith and works within Paul's argument, not as isolated slogans.",
+    "catechism_reference": "CCC 1987–2029; 1814–1816"
+  },
+  {
+    "book": "1 Corinthians",
+    "chapters": 16,
+    "testament": "New Testament",
+    "theme": "unity, holiness, charisms, love and resurrection",
+    "genre": "pastoral responses to divisions and questions in Corinth",
+    "catholic_connection": "Paul addresses a divided community and insists that gifts serve the common good. His teaching on the Eucharist and resurrection is central to Catholic faith.",
+    "catechism_reference": "CCC 1322–1419; 946–962; 988–1004"
+  },
+  {
+    "book": "2 Corinthians",
+    "chapters": 13,
+    "testament": "New Testament",
+    "theme": "weakness, reconciliation, generosity and apostolic ministry",
+    "genre": "Paul's defence of ministry and appeal for reconciliation",
+    "catholic_connection": "Paul's account of weakness challenges status-driven leadership. Reconciliation and generosity are signs of the grace received from God.",
+    "catechism_reference": "CCC 1422–1498; 2447"
+  },
+  {
+    "book": "Galatians",
+    "chapters": 6,
+    "testament": "New Testament",
+    "theme": "freedom, grace, faith and life in the Spirit",
+    "genre": "Paul's argument about the Gospel and the freedom of believers",
+    "catholic_connection": "Christian freedom is not self-indulgence; it is life shaped by the Spirit and love. Read Paul's polemic within its first-century dispute and Jewish context.",
+    "catechism_reference": "CCC 1965–1974; 1814–1816"
+  },
+  {
+    "book": "Ephesians",
+    "chapters": 6,
+    "testament": "New Testament",
+    "theme": "the Church, unity, grace and new life",
+    "genre": "theological letter on the Church and Christian conduct",
+    "catholic_connection": "Ephesians presents the Church as a reconciled people in Christ. Its household instructions must be read alongside the Gospel's demand for mutual dignity and self-giving love.",
+    "catechism_reference": "CCC 748–870; 871–933; 1939–1942"
+  },
+  {
+    "book": "Philippians",
+    "chapters": 4,
+    "testament": "New Testament",
+    "theme": "joy, humility, perseverance and Christ's self-emptying",
+    "genre": "Paul's letter of friendship and encouragement",
+    "catholic_connection": "The hymn of Christ's self-emptying shapes Christian humility. Joy in this letter is rooted in Christ, not denial of suffering.",
+    "catechism_reference": "CCC 461–463; 520–521; 1822–1829"
+  },
+  {
+    "book": "Colossians",
+    "chapters": 4,
+    "testament": "New Testament",
+    "theme": "Christ's supremacy, new life and perseverance",
+    "genre": "letter addressing Christ and the life of the community",
+    "catholic_connection": "The letter places Christ at the centre of creation and reconciliation. Christian growth means putting away destructive habits and living in charity.",
+    "catechism_reference": "CCC 280–294; 668–682; 1691–1698"
+  },
+  {
+    "book": "1 Thessalonians",
+    "chapters": 5,
+    "testament": "New Testament",
+    "theme": "hope, holiness, community and Christ's return",
+    "genre": "early Pauline letter to a young Christian community",
+    "catholic_connection": "Paul encourages a community under pressure and teaches hope in the resurrection. The expectation of Christ's return is a call to faithful living, not date-setting.",
+    "catechism_reference": "CCC 988–1004; 673–682"
+  },
+  {
+    "book": "2 Thessalonians",
+    "chapters": 3,
+    "testament": "New Testament",
+    "theme": "steadfastness, discernment and responsible work",
+    "genre": "letter addressing confusion about the day of the Lord",
+    "catholic_connection": "The letter discourages panic and idleness. Christian hope should make daily responsibility more faithful, not less important.",
+    "catechism_reference": "CCC 673–682; 2427–2436"
+  },
+  {
+    "book": "1 Timothy",
+    "chapters": 6,
+    "testament": "New Testament",
+    "theme": "pastoral leadership, prayer and care for the community",
+    "genre": "pastoral instruction about worship and leadership",
+    "catholic_connection": "The letter stresses sound teaching, prayer and trustworthy leadership. Interpret household and office instructions in their historical setting and in light of the whole Church's teaching.",
+    "catechism_reference": "CCC 874–896; 2030–2040"
+  },
+  {
+    "book": "2 Timothy",
+    "chapters": 4,
+    "testament": "New Testament",
+    "theme": "perseverance, Scripture and faithful witness",
+    "genre": "farewell-style encouragement to remain faithful",
+    "catholic_connection": "The letter encourages courage and fidelity amid hardship. Scripture forms the believer for a life of service and good works.",
+    "catechism_reference": "CCC 101–141; 1816"
+  },
+  {
+    "book": "Titus",
+    "chapters": 3,
+    "testament": "New Testament",
+    "theme": "sound teaching, grace and good works",
+    "genre": "pastoral letter on community life in Crete",
+    "catholic_connection": "Grace trains believers to live responsibly and generously. Good works are the fruit of grace, not a way to purchase God's love.",
+    "catechism_reference": "CCC 1987–2029; 2006–2011"
+  },
+  {
+    "book": "Philemon",
+    "chapters": 1,
+    "testament": "New Testament",
+    "theme": "forgiveness, reconciliation and transformed relationships",
+    "genre": "personal appeal concerning Onesimus",
+    "catholic_connection": "Paul appeals through love rather than coercion, asking Philemon to receive Onesimus as a brother. The letter invites reflection on dignity and relationships within an unjust social world.",
+    "catechism_reference": "CCC 1822–1829; 1939–1942"
+  },
+  {
+    "book": "Hebrews",
+    "chapters": 13,
+    "testament": "New Testament",
+    "theme": "Christ the high priest, covenant, faith and perseverance",
+    "genre": "sermon-like theological work engaging Israel's worship and Scriptures",
+    "catholic_connection": "Hebrews presents Christ's unique priesthood and the New Covenant. It honours Israel's Scriptures while interpreting them through Christ.",
+    "catechism_reference": "CCC 1362–1372; 1544–1553; 161–165"
+  },
+  {
+    "book": "James",
+    "chapters": 5,
+    "testament": "New Testament",
+    "theme": "living faith, speech, patience and care for the poor",
+    "genre": "practical wisdom letter",
+    "catholic_connection": "James insists that faith becomes visible in action, especially in care for the vulnerable and control of speech. Read it alongside Paul's teaching on grace, not as a rival Gospel.",
+    "catechism_reference": "CCC 1814–1816; 2443–2449"
+  },
+  {
+    "book": "1 Peter",
+    "chapters": 5,
+    "testament": "New Testament",
+    "theme": "hope, holiness and witness under pressure",
+    "genre": "letter encouraging Christian communities facing hostility",
+    "catholic_connection": "The letter calls believers to hope and holy conduct amid suffering. It does not instruct people to remain in abusive or dangerous situations.",
+    "catechism_reference": "CCC 1816; 2471–2474"
+  },
+  {
+    "book": "2 Peter",
+    "chapters": 3,
+    "testament": "New Testament",
+    "theme": "growth, discernment and the promise of Christ",
+    "genre": "letter warning against false teaching and spiritual complacency",
+    "catholic_connection": "The letter calls for growth in virtue and warns against distortion. Its language about the Lord's day is not a timetable for prediction.",
+    "catechism_reference": "CCC 673–682; 1803–1809"
+  },
+  {
+    "book": "1 John",
+    "chapters": 5,
+    "testament": "New Testament",
+    "theme": "love, truth, assurance and communion with God",
+    "genre": "pastoral letter using contrasts of light, truth and love",
+    "catholic_connection": "The letter tests claims to know God by fidelity and love. Christian assurance is not arrogance but a life rooted in Christ and care for others.",
+    "catechism_reference": "CCC 1822–1829; 214–221"
+  },
+  {
+    "book": "2 John",
+    "chapters": 1,
+    "testament": "New Testament",
+    "theme": "truth, love and discernment",
+    "genre": "brief letter linking fidelity to Christ with hospitality and caution",
+    "catholic_connection": "Love and truth belong together. Christian hospitality does not require supporting teaching or behaviour that harms the community.",
+    "catechism_reference": "CCC 1822–1829; 2477–2479"
+  },
+  {
+    "book": "3 John",
+    "chapters": 1,
+    "testament": "New Testament",
+    "theme": "hospitality, humility and faithful service",
+    "genre": "brief personal letter about welcome and leadership",
+    "catholic_connection": "The letter commends practical hospitality and warns against domineering leadership. Christian authority should make room for service and truth.",
+    "catechism_reference": "CCC 873–896; 1822–1829"
+  },
+  {
+    "book": "Jude",
+    "chapters": 1,
+    "testament": "New Testament",
+    "theme": "faithfulness, discernment and mercy",
+    "genre": "short warning against destructive teaching",
+    "catholic_connection": "Jude urges fidelity while also calling the community to mercy toward those who are wavering. Discernment should not become cruelty.",
+    "catechism_reference": "CCC 2477–2479; 1822–1829"
+  },
+  {
+    "book": "Revelation",
+    "chapters": 22,
+    "testament": "New Testament",
+    "theme": "worship, witness, endurance and new creation",
+    "genre": "apocalyptic prophecy using symbolic visions and liturgical imagery",
+    "catholic_connection": "Revelation strengthens communities under pressure through images of worship, judgment and new creation. Its symbols are not a code for calculating dates or identifying modern enemies.",
+    "catechism_reference": "CCC 668–682; 675–677; 1042–1050"
+  }
+]

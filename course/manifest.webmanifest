@@ -1,0 +1,9 @@
+{
+  "name": "THE DAILY PATH · Catholic Edition 2027",
+  "short_name": "Daily Path",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#11130f",
+  "theme_color": "#11130f",
+  "description": "A 365-day Roman Catholic Scripture and spiritual formation journey."
+}
