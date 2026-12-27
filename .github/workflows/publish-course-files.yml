@@ -1,0 +1,52 @@
+name: Publish The Daily Path course files
+
+on:
+  push:
+    paths:
+      - ".github/workflows/publish-course-files.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  publish-course:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Extract course source files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f "THE-DAILY-PATH-2027-CATHOLIC-EDITION.zip"
+          mkdir -p /tmp/daily-path-source
+          unzip -q "THE-DAILY-PATH-2027-CATHOLIC-EDITION.zip" -d /tmp/daily-path-source
+          mkdir -p course
+          for item in README.md COURSE-GUIDE.md EDITORIAL-QA.md index.html app.js styles.css sw.js manifest.webmanifest data assets; do
+            if [ -e "/tmp/daily-path-source/$item" ]; then
+              rm -rf "course/$item"
+              cp -R "/tmp/daily-path-source/$item" "course/$item"
+            fi
+          done
+          test -s course/data/lessons.json
+          test -s course/data/reading-plan-2027.csv
+          echo "Published source files:"
+          find course -type f -print | sort
+          echo "Lesson records:"
+          node -e "const x=JSON.parse(require('fs').readFileSync('course/data/lessons.json','utf8')); console.log(Array.isArray(x) ? x.length : Object.keys(x).length)"
+      - name: Commit extracted source files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add course
+          if git diff --cached --quiet; then
+            echo "Course files are already up to date."
+            exit 0
+          fi
+          git commit -m "Publish The Daily Path 2027 source files"
+          git push
