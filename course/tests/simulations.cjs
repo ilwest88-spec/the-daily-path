@@ -10,8 +10,8 @@ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const app=fs.readFileSync(path.join(root,'app.js'),'utf8');
 const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
 const ids=[...html.matchAll(/id="([^"]+)"/g)].map(m=>m[1]);
-const checks=[];
-function check(name,fn){fn();checks.push(name);console.log('PASS '+name)}
+const checks=[]; const pending=[];
+function check(name,fn){pending.push(Promise.resolve().then(fn).then(()=>{checks.push(name);console.log('PASS '+name)}));}
 check('365 lessons, sequential day numbers and complete 2027 dates',()=>{
  assert.equal(lessons.length,365);
  lessons.forEach((l,i)=>{assert.equal(l.day,i+1);assert.equal(l.date,new Date(Date.UTC(2027,0,i+1)).toISOString().slice(0,10));});
@@ -31,7 +31,7 @@ check('Every Catholic Bible chapter scheduled exactly once',()=>{
      const book=sorted.find(n=>segment.startsWith(n+' '));
      assert.ok(book,'unparsed reading segment: '+segment);
      const ref=segment.slice(book.length).trim();
-     const m=ref.match(/^(\\d+)(?:[–-](\\d+))?$/);
+     const m=ref.match(/^(\d+)(?:[–-](\d+))?$/);
      assert.ok(m,'unparsed chapter range: '+segment);
      const start=+m[1],end=+(m[2]||m[1]);
      assert.ok(start>=1&&end>=start&&end<=byName.get(book),'invalid chapter range: '+segment);
@@ -55,7 +55,7 @@ check('Every daily lesson has Catholic, prayer and reflection content',()=>{
  }
 });
 check('App HTML IDs and data assets are internally consistent',()=>{
- const used=[...app.matchAll(/\\$\\('([^']+)'\\)/g)].map(m=>m[1]);
+ const used=[...app.matchAll(/\$\('([^']+)'\)/g)].map(m=>m[1]);
  for(const id of used) assert.ok(ids.includes(id),'missing HTML element id='+id);
  for(const file of ['lessons.json','weekly_reviews.json','monthly_reviews.json','kabbalah_glossary.json','catholic_books.json']) assert.ok(fs.existsSync(path.join(root,'data',file)),'missing '+file);
  for(const file of ['index.html','styles.css','app.js','manifest.webmanifest','data/lessons.json','data/weekly_reviews.json','data/monthly_reviews.json','data/kabbalah_glossary.json','data/catholic_books.json']) assert.ok(sw.includes(file),'service worker cache missing '+file);
@@ -82,4 +82,4 @@ check('Browser interaction simulation: load, navigate, complete, bookmark, journ
  tabs.find(x=>x.dataset.tab==='journal').onclick();assert.equal(elements.get('journal-list').children.length,1);assert.equal(elements.get('bookmark-list').children.length,1);
  tabs.find(x=>x.dataset.tab==='reviews').onclick();assert.equal(elements.get('weekly-review-list').children.length,52);assert.equal(elements.get('monthly-review-list').children.length,12);assert.equal(elements.get('books-list').children.length,73);
 });
-console.log('SIMULATION SUMMARY: '+checks.length+' checks passed.');
+Promise.all(pending).then(()=>console.log('SIMULATION SUMMARY: '+checks.length+' checks passed.')).catch(error=>{console.error(error);process.exitCode=1;});
