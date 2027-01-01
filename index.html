@@ -241,19 +241,28 @@ async function renderDaily(d=new Date()){
 
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('#'+b.dataset.tab).classList.add('active')});
 async function studyPrompt(type){
- const p=$('#passage').value.trim();
+ const raw=$('#passage').value.trim();
  const out=$('#studyout');
- if(!p){out.style.display='block';out.textContent='Enter a Bible reference first, for example John 15:5 or Proverbs 3:5-6.';return}
- const q={
-  observe:'OBSERVATION — What does the text say?\n\nRead the passage carefully. Notice who is speaking, who is being addressed, the situation, repeated words, commands, promises, contrasts and key images. Separate what the passage states from what you assume it means.',
-  meaning:'MEANING — What does the text mean?\n\nRead the verses immediately before and after this passage. Consider its place in the chapter and book, its original audience and the point the writer is making. Ask what it reveals about God and human life. Do not isolate a phrase or force a meaning the context does not support.',
-  apply:'APPLICATION — How should I live this?\n\nIdentify the truth this passage calls you to believe or practise. Consider whether it challenges an attitude, habit, relationship or decision. Choose one specific action you can take today, and one way to carry the lesson into your longer-term life.'
- };
  out.style.display='block';
- out.textContent='Loading '+p+' from the World English Bible…';
+ out.replaceChildren();
+ if(!raw){
+  out.textContent='Enter a Bible reference, for example John 15:5 or Proverbs 3:5-6.';
+  return;
+ }
+ // Accept a reference only. A free-form question is not a Bible passage reference.
+ const reference=raw.replace(/[–—]/g,'-').trim();
+ if(!/^(?:[1-3]\\s*)?[A-Za-z]+(?:\\s+[A-Za-z]+)?\\s+\\d+\\s*:\\s*\\d+(?:\\s*-\\s*\\d+)?$/.test(reference)){
+  out.textContent='Please enter a Bible reference in this format: Book Chapter:Verse (for example, John 15:5 or 1 Corinthians 13:4-7).';
+  return;
+ }
+ const buttonLabels={observe:'Observation',meaning:'Biblical meaning and context',apply:'Personal application'};
+ const loading=document.createElement('p');
+ loading.className='muted';
+ loading.textContent='Loading '+reference+' from the World English Bible…';
+ out.append(loading);
  try{
-  const response=await fetch('https://bible-api.com/'+encodeURIComponent(p)+'?translation=web');
-  if(!response.ok)throw new Error('The Bible service could not find that reference. Check the book, chapter and verse.');
+  const response=await fetch('https://bible-api.com/'+encodeURIComponent(reference)+'?translation=web');
+  if(!response.ok)throw new Error('The Bible text service could not find that reference. Check the book, chapter and verse.');
   const data=await response.json();
   if(!data.text||!data.reference)throw new Error('No passage was returned. Check the reference and try again.');
   const passage=document.createElement('div');
@@ -263,16 +272,31 @@ async function studyPrompt(type){
   const verse=document.createElement('p');
   verse.className='quote';
   verse.textContent=data.text.trim();
-  const guidance=document.createElement('p');
-  guidance.style.whiteSpace='pre-line';
-  guidance.textContent=q[type];
+  passage.append(heading,verse);
+  const section=document.createElement('div');
+  section.className='item';
+  const title=document.createElement('h3');
+  title.textContent=buttonLabels[type]||'Verse study';
+  const explanation=document.createElement('p');
+  if(type==='observe'){
+   explanation.textContent='Observe the words in the passage: identify the speaker, the people being addressed, the main instruction or promise, repeated ideas and any contrast. The passage above is the text to examine. Distinguish what it explicitly says from your own assumptions.';
+  }else if(type==='meaning'){
+   explanation.textContent=biblicalMeaning(data.text,data.reference);
+  }else{
+   const guidance=verseGuidance(data.text,data.reference);
+   explanation.textContent=guidance.action+' The central theme to carry into today is '+guidance.theme+'.';
+   const prayer=document.createElement('p');
+   prayer.className='muted';
+   prayer.textContent='Prayer: '+guidance.prayer;
+   section.append(title,explanation,prayer);
+  }
+  if(type!=='apply')section.append(title,explanation);
   const context=document.createElement('p');
   context.className='muted';
-  context.textContent='Study the surrounding paragraph and chapter as well. This guide helps you examine the text; it does not replace the wider biblical context.';
-  passage.append(heading,verse,guidance,context);
-  out.replaceChildren(passage);
+  context.textContent='For context, this passage should be read within its paragraph and chapter. The explanation above is a guided study aid, not a substitute for the full biblical context.';
+  out.replaceChildren(passage,section,context);
  }catch(error){
-  out.textContent=error.message||'The passage could not be loaded. Please check your connection and try again.';
+  out.textContent=error.message||'The passage could not be loaded. Check your internet connection and try again.';
  }
 }
 function get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
