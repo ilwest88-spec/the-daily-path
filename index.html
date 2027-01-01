@@ -25,7 +25,7 @@ footer{text-align:center;color:#777;font:11px Arial;padding:25px}
 <body>
 <header><div class="mark">✦ Walk in Wisdom ✦</div><h1>WALK IN WISDOM</h1><p>Rooted in the Word · Growing in faith</p></header>
 <nav id="nav">
-<button class="active" data-tab="today">Today</button><button data-tab="study">Bible Study</button><button data-tab="kabbalah">Kabbalah & Wisdom</button><button data-tab="prayer">Prayer Journal</button><button data-tab="plan">Reading Plan</button><button data-tab="growth">My Growth</button>
+<button class="active" data-tab="today">Today</button><button data-tab="study">Bible Study</button><button data-tab="ai">AI Companion</button><button data-tab="kabbalah">Kabbalah & Wisdom</button><button data-tab="prayer">Prayer Journal</button><button data-tab="plan">Reading Plan</button><button data-tab="growth">My Growth</button>
 </nav>
 <main>
 <section class="section active" id="today">
@@ -40,6 +40,15 @@ footer{text-align:center;color:#777;font:11px Arial;padding:25px}
 <label for="passage">Passage or question</label><textarea id="passage" placeholder="Example: Proverbs 13:20 — what does it mean to walk with the wise?"></textarea>
 <button class="btn primary" onclick="studyPrompt('observe')">What does it say?</button> <button class="btn" onclick="studyPrompt('meaning')">What does it mean?</button> <button class="btn" onclick="studyPrompt('apply')">How can I apply it?</button>
 <div class="card" id="studyout" style="display:none"></div></div></section>
+<section class="section" id="ai"><h2>AI Faith Companion</h2>
+<div class="card"><div class="eyebrow">A thoughtful space for questions and reflection</div>
+<p class="muted">Ask about Scripture, Catholic teaching, prayer, spiritual discipline or Kabbalah. The companion aims to distinguish Catholic doctrine from other traditions and will not pretend to replace Scripture, the Church or pastoral guidance.</p>
+<label for="aiendpoint">AI service address (set once)</label><input id="aiendpoint" type="url" placeholder="Paste your Cloudflare Worker URL here">
+<p class="muted">Your service address is saved only in this browser. Never enter your API key here.</p>
+<div id="aichat" aria-live="polite" style="max-height:420px;overflow:auto"></div>
+<label for="aiquestion">Your question</label><textarea id="aiquestion" placeholder="What does Jesus mean when he says..."></textarea>
+<button class="btn primary" id="aisend" onclick="sendAI()">Send question</button>
+<p class="muted" id="aistatus">Connect the free AI service to begin.</p></div></section>
 <section class="section" id="kabbalah"><h2>Kabbalah & Practical Wisdom</h2>
 <div class="card"><div class="eyebrow">A different lens on spiritual growth</div><p>Kabbalah is a rich Jewish mystical tradition with many schools and interpretations. This section introduces a few ideas as they are commonly presented in modern Kabbalah Centre teachings, then turns them into practical reflection. It is a companion perspective, not a replacement for Scripture and not a claim that Judaism and Christianity teach identical doctrines.</p></div>
 <div class="card"><h3>1. Light and the Vessel</h3><p>In Kabbalistic language, <i>Or</i> means Light and <i>Kli</i> means vessel. Light represents the divine giving or abundance; the vessel is the capacity or desire that receives. A useful personal question follows: am I developing the character to handle what I keep asking life to give me?</p><p class="practice"><b>Practice:</b> Instead of asking only for more success, ask whether you are becoming more disciplined, grateful, generous and responsible enough to use success well.</p></div>
@@ -83,6 +92,14 @@ function toggleRead(i,v){let a=get('ww_read',[]).filter(x=>x!==i);if(v)a.push(i)
 const habitNames=['Read Scripture','Pray intentionally','Practise gratitude','Encourage someone','Pause before reacting','Give without seeking praise'];
 function renderHabits(){let a=get('ww_habits_'+localDateKey(new Date()),{});$('#habits').innerHTML=habitNames.map((h,i)=>'<div class="item"><label><input style="width:auto" type="checkbox" '+(a[i]?'checked':'')+' onchange="toggleHabit('+i+',this.checked)"> '+h+'</label></div>').join('');$('#score').textContent=Object.values(a).filter(Boolean).length+' of '+habitNames.length+' habits completed.'}
 function toggleHabit(i,v){let key='ww_habits_'+localDateKey(new Date());let a=get(key,{});a[i]=v;localStorage.setItem(key,JSON.stringify(a));renderHabits()}
+
+// AI Companion: API calls go to your own Cloudflare Worker. Never place provider secrets in this page.
+const endpointInput=document.getElementById('aiendpoint');
+endpointInput.value=localStorage.getItem('ww_ai_endpoint')||'';
+endpointInput.addEventListener('change',()=>localStorage.setItem('ww_ai_endpoint',endpointInput.value.trim()));
+function addChat(role,text){const box=document.getElementById('aichat');const item=document.createElement('div');item.className='item';const head=document.createElement('b');head.style.color='var(--gold)';head.textContent=role==='user'?'You':'Walk in Wisdom AI';const body=document.createElement('p');body.textContent=text;item.append(head,body);box.append(item);box.scrollTop=box.scrollHeight}
+async function sendAI(){const endpoint=endpointInput.value.trim();const q=document.getElementById('aiquestion').value.trim();const status=document.getElementById('aistatus');const btn=document.getElementById('aisend');if(!endpoint){status.textContent='Paste your Cloudflare Worker URL first.';return}if(!q)return;addChat('user',q);document.getElementById('aiquestion').value='';btn.disabled=true;status.textContent='Thinking…';try{const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})});const data=await response.json();if(!response.ok)throw new Error(data.error||'The AI service could not answer.');addChat('assistant',data.reply);status.textContent='Connected';}catch(e){status.textContent='Could not connect: '+e.message;}finally{btn.disabled=false}}
+
 renderDaily();
 renderPrayers();renderReading();renderHabits();
 </script></body></html>
