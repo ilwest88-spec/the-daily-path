@@ -101,11 +101,13 @@ function courseDayNumber(d){
   localStorage.setItem("ww_course_start_date",startKey);
  }
  const start=localMidnight(startKey);
- if(Number.isNaN(start.getTime())||start>today){
+ if(Number.isNaN(start.getTime())) {
   startKey=localDateKey(d);
   localStorage.setItem("ww_course_start_date",startKey);
   return 1;
  }
+ // Dates before the user's first course day must never reset the saved start date.
+ if(start>today) return 1;
  return Math.floor((today-start)/86400000)+1;
 }
 function dailyVerseIndex(d){return (courseDayNumber(d)-1)%dailyVerses.length}
@@ -238,6 +240,13 @@ function verseGuidance(text,ref){
 }
 async function loadPreviousDay(d=new Date()){
  const previous=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1);
+ const startKey=localStorage.getItem("ww_course_start_date");
+ const card=document.getElementById("previousdaycard");
+ if(startKey && localDateKey(previous)<startKey){
+  card.style.display="none";
+  return;
+ }
+ card.style.display="";
  const index=(dailyVerseIndex(previous));
  const item=dailyVerses[index];
  const verseEl=document.getElementById("previousverse");
