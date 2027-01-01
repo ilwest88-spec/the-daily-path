@@ -31,6 +31,14 @@ footer{text-align:center;color:#777;font:11px Arial;padding:25px}
 <section class="section active" id="today">
 <h2>Daily Word</h2>
 <div class="card"><div class="eyebrow">365-day course · Day <span id="courseday"></span> · <span id="dailydate"></span></div><div class="verse" id="dailyverse">Loading today’s verse…</div><div class="ref" id="dailyref"></div><p class="muted">World English Bible (WEB) · Public domain. Read the verse in its surrounding paragraph and chapter.</p></div>
+<div class="card" id="previousdaycard">
+ <div class="eyebrow">Previous day's verse</div>
+ <div class="verse" id="previousverse">Loading previous verse…</div>
+ <div class="ref" id="previousref"></div>
+ <p class="muted" id="previousdate"></p>
+ <button class="btn" id="showprevious" type="button">View previous day's study</button>
+ <div id="previousstudy" style="display:none;margin-top:14px"></div>
+</div>
 <div class="card"><div class="eyebrow">Biblical context & meaning</div><p id="dailyreflection"></p></div>
 <div class="card"><div class="eyebrow">Kabbalistic perspective</div><p id="dailykabbalah"></p><p class="muted">A comparative spiritual reflection, not Catholic doctrine or a claim that this verse has a traditional Kabbalistic commentary.</p></div>
 <div class="card"><div class="eyebrow">Bring it into everyday life</div><p id="dailypractice"></p></div>
@@ -199,6 +207,54 @@ function verseGuidance(text,ref){
  for(const [pattern,theme,action,prayer,wisdom] of themes){if(pattern.test(t))return {theme,action,prayer,wisdom}}
  return {theme:"faithful living",action:"Identify the central instruction or promise in this verse and turn it into one specific choice you can make today.",prayer:"God, help me understand the message of "+ref+" in its context. Give me grace to live its truth with humility, wisdom and faith today. Amen.",wisdom:"Let the central truth of this verse guide one concrete choice today."};
 }
+async function loadPreviousDay(d=new Date()){
+ const previous=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1);
+ const index=(dailyVerseIndex(previous));
+ const item=dailyVerses[index];
+ const verseEl=document.getElementById("previousverse");
+ const refEl=document.getElementById("previousref");
+ const dateEl=document.getElementById("previousdate");
+ const studyEl=document.getElementById("previousstudy");
+ const button=document.getElementById("showprevious");
+ dateEl.textContent=previous.toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+ refEl.textContent=item.r+" · World English Bible (WEB)";
+ verseEl.textContent="Loading previous day's verse…";
+ studyEl.style.display="none";
+ studyEl.replaceChildren();
+ button.textContent="View previous day's study";
+ button.onclick=()=>{
+  const visible=studyEl.style.display!=="none";
+  studyEl.style.display=visible?"none":"block";
+  button.textContent=visible?"View previous day's study":"Hide previous day's study";
+  if(!visible&&!studyEl.hasChildNodes()){
+   const meaning=document.createElement("p");
+   meaning.textContent="Loading biblical meaning…";
+   studyEl.append(meaning);
+   fetch("https://bible-api.com/"+encodeURIComponent(item.r)+"?translation=web")
+    .then(response=>{if(!response.ok)throw new Error("Could not load the previous passage.");return response.json()})
+    .then(data=>{
+     if(!data.text)throw new Error("No passage text was returned.");
+     verseEl.textContent=data.text.trim();
+     meaning.textContent=biblicalMeaning(data.text,item.r);
+     const practice=document.createElement("p");
+     practice.textContent="Application: "+verseGuidance(data.text,item.r).action;
+     const prayer=document.createElement("p");
+     prayer.textContent="Prayer: "+verseGuidance(data.text,item.r).prayer;
+     studyEl.replaceChildren(meaning,practice,prayer);
+    }).catch(error=>{meaning.textContent=error.message+" Please try again."});
+  }
+ };
+ try{
+  const response=await fetch("https://bible-api.com/"+encodeURIComponent(item.r)+"?translation=web");
+  if(!response.ok)throw new Error("Scripture service unavailable");
+  const data=await response.json();
+  if(!data.text)throw new Error("No verse text returned");
+  verseEl.textContent=data.text.trim();
+  refEl.textContent=(data.reference||item.r)+" · World English Bible (WEB)";
+ }catch(error){
+  verseEl.textContent="The previous day's verse could not load. Please try again.";
+ }
+}
 async function renderDaily(d=new Date()){
  const index=dailyVerseIndex(d); const item=dailyVerses[index];
  document.getElementById("courseday").textContent=String(((courseDayNumber(d)-1)%dailyVerses.length)+1);
@@ -306,6 +362,7 @@ function renderPrayers(){let a=get('ww_prayers',[]);$('#prayers').innerHTML=a.ma
 
 
 renderDaily();
+loadPreviousDay();
 renderPrayers();
 // Refresh at local midnight and when the page becomes visible again.
 let dailyRefreshTimer;
@@ -316,5 +373,5 @@ function scheduleDailyRefresh(){
  dailyRefreshTimer=setTimeout(()=>{renderDaily();scheduleDailyRefresh()},nextMidnight-now+250);
 }
 scheduleDailyRefresh();
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){renderDaily();scheduleDailyRefresh()}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){renderDaily();loadPreviousDay();scheduleDailyRefresh()}});
 </script></body></html>
