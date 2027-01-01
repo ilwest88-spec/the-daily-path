@@ -35,7 +35,7 @@ footer{text-align:center;color:#777;font:11px Arial;padding:25px}
 <div class="card"><div class="eyebrow">Kabbalistic perspective</div><p id="dailykabbalah"></p><p class="muted">A comparative spiritual reflection, not Catholic doctrine or a claim that this verse has a traditional Kabbalistic commentary.</p></div>
 <div class="card"><div class="eyebrow">Bring it into everyday life</div><p id="dailypractice"></p></div>
 <div class="card"><div class="eyebrow">Today's prayer</div><p id="dailyprayer"></p></div>
-<div class="card"><div class="eyebrow">Wisdom to carry today</div><p class="quote">“You cannot always choose the first thought that appears, but you can choose whether it becomes your next action.”</p><p class="muted">A practical reminder: create a pause between impulse and response. That pause is where choice begins.</p></div>
+<div class="card"><div class="eyebrow">Wisdom to carry today</div><p class="quote" id="dailywisdom">Loading a thought from today’s verse…</p><p class="muted" id="dailywisdomnote"></p></div>
 </section>
 <section class="section" id="study"><h2>Bible Study Companion</h2>
 <div class="card"><p class="muted">A guided study space. Enter a verse reference or a Bible question, then work through observation, meaning and application. This version offers prompts, not live AI-generated answers.</p>
@@ -95,6 +95,28 @@ function kabbalisticLens(text,ref){
  for(const [pattern,concept,explanation] of lenses){if(pattern.test(t))return ref+": "+explanation+" This is a comparative reading, not a claim that the biblical author used later Kabbalistic terminology."}
  return ref+": Read in its immediate context, this verse presents a particular truth to be received and lived. A Kabbalistic lens asks how that truth can move from inward awareness into balanced, responsible action. Let the verse itself set the direction; do not force a symbol onto it. This is a comparative reflection, not an authoritative traditional commentary."
 }
+function verseGuidance(text,ref){
+ const t=String(text||"").toLowerCase();
+ const themes=[
+  [/love|loving|kindness|compassion|mercy|forgive|neighbor|brother|serve/,"love in action","Choose one person to treat with deliberate patience, generosity or forgiveness today.","Lord, teach me to love in practical ways. Let the truth of "+ref+" shape how I speak and act toward others today. Amen.","Let love become visible in one deliberate act of kindness."],
+  [/fear|afraid|strong|courage|strength|protect|danger|enemy|overcome/,"courage and trust","Face one task you have been avoiding. Take the next responsible step without letting fear make the decision.","God, when fear rises, steady my heart. Help me act with courage and wisdom in the situation before me. Amen.","Courage is taking the next faithful step while fear is still present."],
+  [/peace|gentle|meek|patience|patient|quiet|rest|still/,"peace and patience","Before responding to a frustrating situation, pause, breathe and choose a calm, truthful response.","Lord, settle my restless thoughts. Help me carry your peace into my words, decisions and relationships today. Amen.","Protect your peace by choosing your response rather than reacting automatically."],
+  [/work|labou?r|diligent|effort|task|hand|business|skill|steadfast/,"faithfulness in work","Give focused attention to one responsibility and complete it honestly, carefully and without seeking applause.","God, guide the work of my hands. Give me diligence, integrity and the wisdom to use my abilities well. Amen.","Do today's work with care; faithfulness is built through ordinary actions."],
+  [/wealth|rich|money|treasure|give|generous|bless|prosper|abundance|need|supply/,"stewardship and generosity","Review one use of your resources today and make a choice that reflects gratitude, wisdom and generosity.","Lord, help me receive what I have with gratitude and manage it wisely. Keep me generous and free from greed. Amen.","True abundance is received with gratitude and put to good use."],
+  [/wisdom|understand|knowledge|learn|instruction|teach|word|law|command|truth|discern/,"wisdom and discernment","Before an important decision, seek truth, consider the consequences and choose what is right rather than merely convenient.","God, give me understanding and discernment. Help me recognise what is true and put that wisdom into practice. Amen.","Wisdom matters when it changes the decision you make."],
+  [/heart|mind|thought|renew|think|focus|attention|remember|meditate/,"the direction of your thoughts","Notice one thought pattern that is pulling you away from what is good, and deliberately redirect your attention.","Lord, renew my mind and guard my heart. Help me dwell on what is true, worthy and life-giving. Amen.","Pay attention to what you repeatedly allow to shape your mind."],
+  [/pray|prayer|ask|seek|call|trust|faith|believe|hope/,"faith and trust","Set aside a quiet moment to pray honestly, then take one practical step that reflects the trust you are asking for.","God, strengthen my trust in you. Help me pray honestly, remain hopeful and do the good that is within my reach. Amen.","Pray with trust, then act faithfully with what is in your hands."],
+  [/sin|evil|tempt|anger|self.control|discipline|rule|master|impulse|desire/,"self-control and integrity","Identify one trigger that weakens your judgement and put a clear boundary between the impulse and your response.","Lord, strengthen my self-control. Help me recognise temptation early and choose the action that protects my integrity. Amen.","A pause before acting can protect the person you are becoming."],
+  [/change|new|create|renew|transform|grow|fruit|develop|become/,"growth and renewal","Choose one small habit that needs improving and practise the better response once today.","God, keep shaping my character. Give me humility to change, patience to grow and courage to begin with one step. Amen.","Growth becomes real through one changed action at a time."],
+  [/humble|pride|boast|lowly|honou?r|glory|praise|thanks|thankful|gratitude/,"humility and gratitude","Name one thing you have received or one person who has helped you, and express sincere gratitude.","Lord, keep me humble and thankful. Help me recognise the good I have received and respond with generosity. Amen.","Gratitude turns what you have into a reason to do good."],
+  [/friend|relationship|together|one another|unity|community|marriage|family/,"relationships and faithfulness","Strengthen one relationship through honest communication, attentive listening or a practical act of care.","God, guide my relationships. Help me listen well, speak truthfully and show consistent care to the people around me. Amen.","Build trust through the small ways you show up for others."],
+  [/justice|poor|oppress|right|righteous|fair|widow|orphan|stranger/,"justice and compassion","Notice someone who may be overlooked and take one fair, helpful action without expecting recognition.","Lord, make me attentive to those who are overlooked. Give me courage to act justly and compassion to help where I can. Amen.","Faith should shape how fairly and compassionately you treat people."],
+  [/light|dark|path|way|walk|guide|direction|lead/,"guidance and the next step","Apply the direction in this verse to one decision you need to make today. Choose the next honest and constructive step.","Lord, guide my steps. Help me recognise the right path and have the discipline to walk in it today. Amen.","You do not need to see the whole road to take the next right step."],
+  [/joy|rejoic|sing|praise|glad|delight/,"joy and praise","Make time to acknowledge one good thing today and let that gratitude influence how you treat someone else.","God, open my eyes to the good around me. Let gratitude deepen my joy and make me a source of encouragement to others. Amen.","Let gratitude turn joy into encouragement for someone else."]
+ ];
+ for(const [pattern,theme,action,prayer,wisdom] of themes){if(pattern.test(t))return {theme,action,prayer,wisdom}}
+ return {theme:"faithful living",action:"Identify the central instruction or promise in this verse and turn it into one specific choice you can make today.",prayer:"God, help me understand the message of "+ref+" in its context. Give me grace to live its truth with humility, wisdom and faith today. Amen.",wisdom:"Let the central truth of this verse guide one concrete choice today."};
+}
 async function renderDaily(d=new Date()){
  const index=dailyVerseIndex(d); const item=dailyVerses[index];
  document.getElementById("courseday").textContent=String(((courseDayNumber(d)-1)%dailyVerses.length)+1);
@@ -108,8 +130,10 @@ async function renderDaily(d=new Date()){
  document.getElementById("kabbalahdailyref").textContent=item.r+" · World English Bible (WEB)";
  document.getElementById("kabbalahdailytext").textContent="Today’s verse: "+item.r;
  document.getElementById("kabbalahdailymeaning").textContent="Loading verse-based reflection…";
- document.getElementById("dailypractice").textContent=item.p;
- document.getElementById("dailyprayer").textContent=item.q;
+ document.getElementById("dailypractice").textContent="Preparing an application from today’s verse…";
+ document.getElementById("dailyprayer").textContent="Preparing a prayer from today’s verse…";
+ document.getElementById("dailywisdom").textContent="Preparing wisdom from today’s verse…";
+ document.getElementById("dailywisdomnote").textContent="";
  try{
   const response=await fetch("https://bible-api.com/"+encodeURIComponent(item.r)+"?translation=web");
   if(!response.ok) throw new Error("Scripture service unavailable");
@@ -120,6 +144,11 @@ async function renderDaily(d=new Date()){
   const lens=kabbalisticLens(data.text,item.r);
   document.getElementById("dailykabbalah").textContent=lens;
   document.getElementById("kabbalahdailymeaning").textContent=lens;
+  const guidance=verseGuidance(data.text,item.r);
+  document.getElementById("dailypractice").textContent=guidance.action;
+  document.getElementById("dailyprayer").textContent=guidance.prayer;
+  document.getElementById("dailywisdom").textContent="“"+guidance.wisdom+"”";
+  document.getElementById("dailywisdomnote").textContent="Today’s focus: "+guidance.theme+". Drawn from "+item.r+"; read the surrounding passage for its full context.";
   refEl.textContent=(data.reference||item.r)+" · World English Bible (WEB)";
  }catch(error){
   verseEl.textContent="The verse could not load just now. Please refresh to try again.";
