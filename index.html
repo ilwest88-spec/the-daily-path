@@ -81,6 +81,29 @@ function courseDayNumber(d){
  return Math.floor((today-start)/86400000)+1;
 }
 function dailyVerseIndex(d){return (courseDayNumber(d)-1)%dailyVerses.length}
+function kabbalisticLens(text,ref){
+ const t=String(text||"").toLowerCase();
+ const lenses=[
+  [/love|loving|kindness|compassion|mercy|forgive|brother|neighbor|serve|generous/,"chesed (loving-kindness)","The verse centres on love expressed through concrete care. In Kabbalistic thought, chesed is the movement of generous love outward. Its challenge is to make kindness real through how you treat another person, not merely how warmly you feel."],
+  [/fear|afraid|strong|courage|strength|protect|danger|enemy|overcome/,"gevurah (disciplined strength)","The verse speaks to courage or strength in the face of pressure. Gevurah is strength shaped by boundaries and self-command, not aggression. The practical question is how to stand firm without letting fear or anger govern your choices."],
+  [/peace|gentle|meek|patience|patient|quiet|rest|still|harmony/,"tiferet (balanced compassion)","The verse points toward peace, patience or a measured response. Tiferet represents harmony between strength and compassion. It invites you to hold truth and kindness together rather than swinging between passivity and harshness."],
+  [/work|labou?r|diligent|effort|task|hand|business|skill|serve|steadfast/,"malchut (inner truth made action)","The verse makes spiritual truth practical through conduct and responsibility. Malchut is associated with expression and embodied action: what is held inward must become visible in the world. Let the quality named here shape the work you actually do."],
+  [/wealth|rich|money|treasure|give|giving|generous|bless|prosper|abundance|need|supply/,"shefa (flow of blessing)","The verse concerns provision, generosity or the right use of what is received. Shefa is an image of blessing as flow, not possession for its own sake. Receive with gratitude, manage resources wisely and let whatever good you have support others too."],
+  [/wisdom|understand|knowledge|learn|instruction|teach|word|law|command|truth|discern/,"da’at (integrated knowledge)","The verse calls for wisdom that reaches beyond information into understanding and conduct. Da’at points to knowledge that is inwardly integrated. The test is whether what you recognise as true changes the decision you make."],
+  [/heart|mind|thought|renew|think|focus|attention|remember|meditate/,"kavanah (directed intention)","The verse draws attention to the inner direction of the heart or mind. Kavanah means conscious intention: bringing attention to what an action is really serving. Notice what is shaping your thoughts, then deliberately orient them toward what is good and true."],
+  [/time|day|today|hour|season|moment|number|life|years/,"kavanah (purposeful attention)","The verse asks you to treat time and life as meaningful rather than automatic. Kavanah is conscious intention. Give this day a direction by choosing what deserves your attention and acting on it deliberately."],
+  [/pray|prayer|ask|seek|call|trust|faith|believe|hope/,"bitachon (trust) and kavanah (intention)","The verse concerns trustful turning toward God. In a Kabbalistic frame, intention matters: seeking is not a technique for controlling outcomes but a way of aligning the heart. Pray honestly, then take the responsible step available to you."],
+  [/sin|evil|tempt|anger|self.control|discipline|rule|master|impulse|desire/,"gevurah (wise restraint)","The verse addresses the power of impulses and the need to govern them. Gevurah gives desire a boundary so it can serve a higher purpose. Create a pause between urge and action, then choose the response that protects your integrity."],
+  [/change|new|create|renew|transform|grow|fruit|develop|become/,"tikkun (repair and refinement)","The verse points to change or growth. Tikkun describes repair and refinement: becoming more whole through deliberate correction. Identify the small part of your life that needs attention and make one honest improvement."],
+  [/humble|pride|boast|lowly|honou?r|glory|praise|thanks|thankful|gratitude/,"hod (humility and gratitude)","The verse invites humility or gratitude. Hod means splendour, and in spiritual reflection is linked with recognising that life is received, not entirely self-made. Give thanks without denying your responsibility; let gratitude make you less entitled and more generous."],
+  [/friend|relationship|together|one another|unity|peace|community|marriage|family/,"yesod (connection and trust)","The verse concerns the bonds between people. Yesod is associated with connection and the channel through which inner qualities reach others. Build trust through consistency, honesty and care in the relationship directly in front of you."],
+  [/justice|poor|oppress|right|righteous|fair|widow|orphan|stranger|neighbor/,"tzedek and chesed (justice joined to kindness)","The verse calls for right treatment of others, especially those who can be overlooked or harmed. Kabbalistic ethical reflection holds generosity together with disciplined justice. Do not reduce goodness to private spirituality: make fairness and practical care visible."],
+  [/light|dark|path|way|walk|guide|direction|lead/,"or (light) and kavanah (directed intention)","The verse uses the language of light or direction to describe how a person should live. A Kabbalistic reading treats light as an image of insight that must be received and expressed responsibly. Let the truth you see guide the next step, not remain an attractive idea."],
+  [/joy|rejoic|sing|praise|glad|delight/,"shefa (blessing received with awareness)","The verse speaks of joy or praise. A Kabbalistic lens can understand blessing as something to receive with awareness rather than take for granted. Let joy deepen gratitude and widen your capacity to bring good to others."]
+ ];
+ for(const [pattern,concept,explanation] of lenses){if(pattern.test(t))return ref+": "+explanation+" This is a comparative reading, not a claim that the biblical author used later Kabbalistic terminology."}
+ return ref+": Read in its immediate context, this verse presents a particular truth to be received and lived. A Kabbalistic lens asks how that truth can move from inward awareness into balanced, responsible action. Let the verse itself set the direction; do not force a symbol onto it. This is a comparative reflection, not an authoritative traditional commentary."
+}
 async function renderDaily(d=new Date()){
  const index=dailyVerseIndex(d); const item=dailyVerses[index];
  document.getElementById("courseday").textContent=String(((courseDayNumber(d)-1)%dailyVerses.length)+1);
@@ -90,10 +113,10 @@ async function renderDaily(d=new Date()){
  verseEl.textContent="Loading today’s verse…";
  refEl.textContent=item.r+" · World English Bible (WEB)";
  document.getElementById("dailyreflection").textContent=item.f;
- document.getElementById("dailykabbalah").textContent=item.k;
+ document.getElementById("dailykabbalah").textContent="Loading verse-based reflection…";
  document.getElementById("kabbalahdailyref").textContent=item.r+" · World English Bible (WEB)";
  document.getElementById("kabbalahdailytext").textContent="Today’s verse: "+item.r;
- document.getElementById("kabbalahdailymeaning").textContent=item.k;
+ document.getElementById("kabbalahdailymeaning").textContent="Loading verse-based reflection…";
  document.getElementById("dailypractice").textContent=item.p;
  document.getElementById("dailyprayer").textContent=item.q;
  try{
@@ -103,6 +126,9 @@ async function renderDaily(d=new Date()){
   if(!data.text) throw new Error("No verse text returned");
   verseEl.textContent=data.text.trim();
   document.getElementById("kabbalahdailytext").textContent=data.text.trim();
+  const lens=kabbalisticLens(data.text,item.r);
+  document.getElementById("dailykabbalah").textContent=lens;
+  document.getElementById("kabbalahdailymeaning").textContent=lens;
   refEl.textContent=(data.reference||item.r)+" · World English Bible (WEB)";
  }catch(error){
   verseEl.textContent="The verse could not load just now. Please refresh to try again.";
