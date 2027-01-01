@@ -1,14 +1,22 @@
 # WALK IN WISDOM
 
-A free, mobile-friendly starter web app for Scripture, reflection, prayer and spiritual growth.
+A free, mobile-friendly starter web app for Scripture, prayer, Kabbalistic reflection and practical spiritual growth.
 
 ## Features
-- Daily King James Version verse and reflection
+- Daily King James Version verse, reflection and prayer
 - Guided Bible study prompts
+- Kabbalah & Practical Wisdom section covering Light and the Vessel, Restriction, Receiving to Share, Certainty and Tikkun
 - Personal prayer journal
 - Seven-day Bible reading plan
 - Faith-in-practice habit tracker
 - Premium black and muted-gold design
+
+## Kabbalah content note
+The Kabbalah section introduces selected ideas as presented in modern Kabbalah Centre teachings. Kabbalah is a diverse Jewish mystical tradition; this material is offered as a separate reflective lens, not as a substitute for Scripture or a claim that Jewish and Christian doctrines are identical. The reflections are original and do not imitate or quote David Ghiyam.
+
+Further reading:
+- [Kabbalah Centre: Restriction](https://onehouse.kabbalah.com/en/articles/glossary-restriction/)
+- [David Ghiyam: Articles](https://davidghiyam.com/blog)
 
 ## Run locally
 Open `index.html` in a modern browser.
