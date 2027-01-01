@@ -1,20 +1,22 @@
-# The Daily Path
+# WALK IN WISDOM
 
-A mobile-first Progressive Web App starter for daily Scripture, reflection and prayer.
+A free, mobile-friendly starter web app for Scripture, reflection, prayer and spiritual growth.
 
-## Upload from iPhone
-1. Download and extract this ZIP in the iPhone Files app.
-2. Open your GitHub repository in Safari.
-3. Choose **Add file → Upload files**.
-4. Upload the contents of the extracted `the-daily-path` folder. `index.html` must be at the repository root, not inside another nested folder.
-5. Commit the changes.
+## Features
+- Daily King James Version verse and reflection
+- Guided Bible study prompts
+- Personal prayer journal
+- Seven-day Bible reading plan
+- Faith-in-practice habit tracker
+- Premium black and muted-gold design
 
-The ZIP itself is not the website source upload. Extract it first.
+## Run locally
+Open `index.html` in a modern browser.
 
-## Deploy
-This is a static site and can be deployed with GitHub Pages or Cloudflare Pages. For Cloudflare Pages, connect the GitHub repository and use the repository root as the project directory. No build command is needed; the output directory is `.`.
+## Publish with GitHub Pages
+In the repository, open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save. GitHub will provide the public website URL once deployment finishes.
 
-## Limitations
-- The included readings are a small demonstration set, not a live daily content service.
-- Reflections are saved in the current browser on this device only, not synced.
-- Automatic daily AI-generated readings, no-repeat history across devices, accounts, cloud journal sync and push notifications need a backend and secure server-side configuration. Never put API keys in this repository or browser JavaScript.
+## Important limitations
+- The Bible Study Companion uses guided prompts; it is not connected to a live AI service.
+- Prayer entries, reading progress and habit checkmarks are stored in the browser on the current device only. They do not sync across devices.
+- This is a starter prototype, not an account-based service. Do not store sensitive information in it.
