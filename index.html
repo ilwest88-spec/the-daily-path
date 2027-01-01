@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101010"><meta name="description" content="Walk in Wisdom: a daily Bible verse with a Kabbalistic reflection."><title>Walk in Wisdom</title>
+<meta name="theme-color" content="#101010"><meta name="description" content="Walk in Wisdom: Scripture, prayer, Kabbalistic reflection and practical spiritual growth."><title>Walk in Wisdom</title>
 <style>
 :root{--bg:#101010;--panel:#191919;--gold:#c8a75a;--muted:#a9a39a;--line:#34302a;--white:#f5f1e8}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.6 Georgia,serif}
@@ -25,13 +25,17 @@ footer{text-align:center;color:#777;font:11px Arial;padding:25px}
 <body>
 <header><div class="mark">✦ Walk in Wisdom ✦</div><h1>WALK IN WISDOM</h1><p>Rooted in the Word · Growing in faith</p></header>
 <nav id="nav">
-<button class="active" data-tab="today">Today</button>
+<button class="active" data-tab="today">Today</button><button data-tab="study">Verse Study</button><button data-tab="ai">AI Companion</button><button data-tab="kabbalah">Kabbalistic Lens</button><button data-tab="prayer">Prayer Journal</button><button data-tab="plan">Reading Plan</button><button data-tab="growth">My Growth</button>
 </nav>
 <main>
 <section class="section active" id="today">
-<h2>Daily Verse</h2>
-<div class="card"><div class="eyebrow">365-day journey · Day <span id="courseday"></span> · <span id="dailydate"></span></div><div class="verse" id="dailyverse">Loading today’s verse…</div><div class="ref" id="dailyref"></div><p class="muted">World English Bible (WEB) · Public domain.</p></div>
-<div class="card"><div class="eyebrow">Kabbalistic explanation</div><p id="dailykabbalah"></p><p class="muted">A reflective interpretation through concepts found in Jewish Kabbalistic thought. It is not Catholic doctrine or a claim of authoritative traditional commentary on the verse.</p></div>
+<h2>Daily Word</h2>
+<div class="card"><div class="eyebrow">365-day course · Day <span id="courseday"></span> · <span id="dailydate"></span></div><div class="verse" id="dailyverse">Loading today’s verse…</div><div class="ref" id="dailyref"></div><p class="muted">World English Bible (WEB) · Public domain. Read the verse in its surrounding paragraph and chapter.</p></div>
+<div class="card"><div class="eyebrow">Biblical context & meaning</div><p id="dailyreflection"></p></div>
+<div class="card"><div class="eyebrow">Kabbalistic perspective</div><p id="dailykabbalah"></p><p class="muted">A comparative spiritual reflection, not Catholic doctrine or a claim that this verse has a traditional Kabbalistic commentary.</p></div>
+<div class="card"><div class="eyebrow">Bring it into everyday life</div><p id="dailypractice"></p></div>
+<div class="card"><div class="eyebrow">Today's prayer</div><p id="dailyprayer"></p></div>
+<div class="card"><div class="eyebrow">Wisdom to carry today</div><p class="quote">“You cannot always choose the first thought that appears, but you can choose whether it becomes your next action.”</p><p class="muted">A practical reminder: create a pause between impulse and response. That pause is where choice begins.</p></div>
 </section>
 <section class="section" id="study"><h2>Bible Study Companion</h2>
 <div class="card"><p class="muted">A guided study space. Enter a verse reference or a Bible question, then work through observation, meaning and application. This version offers prompts, not live AI-generated answers.</p>
@@ -47,9 +51,8 @@ footer{text-align:center;color:#777;font:11px Arial;padding:25px}
 <label for="aiquestion">Your question</label><textarea id="aiquestion" placeholder="What does Jesus mean when he says..."></textarea>
 <button class="btn primary" id="aisend" onclick="sendAI()">Send question</button>
 <p class="muted" id="aistatus">Connect the free AI service to begin.</p></div></section>
-<section class="section" id="kabbalah"><h2>Kabbalistic Perspective on Today's Verse</h2>
-<div class="card"><div class="eyebrow">Today's verse · same Scripture, another lens</div><p id="kabbalahdailyref" class="muted"></p><p id="kabbalahdailytext" class="quote"></p><p id="kabbalahdailymeaning"></p><p class="muted">Kabbalah is a diverse Jewish mystical tradition. This reflection draws on broad concepts such as tzimtzum (restriction), tikkun (correction), intention and receiving in order to prompt reflection. It is not a substitute for the biblical context, Catholic teaching or a claim of authoritative Kabbalistic exegesis.</p></div>
-<div class="card"><h3>Reflect honestly</h3><p>What desire, fear or reaction is shaping your response to this verse? What would change if you acted with greater awareness, restraint, generosity and responsibility?</p></div>
+<section class="section" id="kabbalah"><h2>Kabbalistic Explanation</h2>
+<div class="card"><div class="eyebrow">Today's verse</div><p id="kabbalahdailyref" class="muted"></p><p id="kabbalahdailytext" class="quote"></p><p id="kabbalahdailymeaning"></p><p class="muted">A reflective interpretation through concepts found in Jewish Kabbalistic thought, not Catholic doctrine or a claim of authoritative traditional commentary on the verse.</p></div>
 </section>
 <section class="section" id="prayer"><h2>Prayer Journal</h2><div class="card"><label for="prayertext">Write your prayer or reflection</label><textarea id="prayertext" placeholder="Dear Lord..."></textarea><button class="btn primary" onclick="savePrayer()">Save prayer</button><div id="prayers"></div></div></section>
 <section class="section" id="plan"><h2>365-Day Bible Course</h2><div class="card"><p class="muted">A 365-day journey of one selected verse each day, with biblical context, a Kabbalistic reflective lens and practical application.</p><p id="planprogress" class="muted"></p><div id="reading"></div></div></section>
@@ -70,14 +73,16 @@ async function renderDaily(d=new Date()){
  document.getElementById("dailydate").textContent=d.toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
  verseEl.textContent="Loading today’s verse…";
  refEl.textContent=item.r+" · World English Bible (WEB)";
- document.getElementById("dailykabbalah").textContent=item.k;
-
+ document.getElementById("dailyreflection").textContent=item.f;\n document.getElementById("dailykabbalah").textContent=item.k;\n document.getElementById("kabbalahdailyref").textContent=item.r+" · World English Bible (WEB)";\n document.getElementById("kabbalahdailytext").textContent="Today’s verse: "+item.r;\n document.getElementById("kabbalahdailymeaning").textContent=item.k;
+ document.getElementById("dailypractice").textContent=item.p;
+ document.getElementById("dailyprayer").textContent=item.q;
  try{
   const response=await fetch("https://bible-api.com/"+encodeURIComponent(item.r)+"?translation=web");
   if(!response.ok) throw new Error("Scripture service unavailable");
   const data=await response.json();
   if(!data.text) throw new Error("No verse text returned");
   verseEl.textContent=data.text.trim();
+  document.getElementById("kabbalahdailytext").textContent=data.text.trim();
   refEl.textContent=(data.reference||item.r)+" · World English Bible (WEB)";
  }catch(error){
   verseEl.textContent="The verse could not load just now. Please refresh to try again.";
