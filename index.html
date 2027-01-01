@@ -95,6 +95,88 @@ function kabbalisticLens(text,ref){
  for(const [pattern,concept,explanation] of lenses){if(pattern.test(t))return ref+": "+explanation+" This is a comparative reading, not a claim that the biblical author used later Kabbalistic terminology."}
  return ref+": Read in its immediate context, this verse presents a particular truth to be received and lived. A Kabbalistic lens asks how that truth can move from inward awareness into balanced, responsible action. Let the verse itself set the direction; do not force a symbol onto it. This is a comparative reflection, not an authoritative traditional commentary."
 }
+function biblicalMeaning(text,ref){
+ const t=String(text||"").toLowerCase();
+ const book=ref.replace(/\\s+\\d+:\\d+.*$/,"");
+ const contexts={
+  "Genesis":"Genesis opens the biblical story by describing creation, human dignity and humanity's relationship with God and the world.",
+  "Exodus":"Exodus tells how God delivers Israel from slavery and forms the people through covenant, worship and instruction.",
+  "Leviticus":"Leviticus sets out Israel's worship and holiness, showing how the people are to live in relationship with a holy God.",
+  "Numbers":"Numbers follows Israel through the wilderness, exposing the struggle between fear, trust and faithfulness.",
+  "Deuteronomy":"Deuteronomy presents Moses' final instruction, calling Israel to remember God's faithfulness and choose covenant loyalty.",
+  "Joshua":"Joshua describes Israel entering the land and the challenge of courage and faithfulness to God's instruction.",
+  "Judges":"Judges shows the repeated consequences of Israel turning away from God and the need for faithful leadership.",
+  "Ruth":"Ruth tells a story of loyalty, kindness and providence through ordinary family life.",
+  "1 Samuel":"1 Samuel traces Israel's transition to kingship and explores obedience, leadership and the heart's character.",
+  "2 Samuel":"2 Samuel recounts David's reign, including both God's covenant promises and the consequences of human failure.",
+  "1 Kings":"1 Kings explores leadership, worship and the danger of divided loyalty.",
+  "2 Kings":"2 Kings recounts the decline of the kingdoms and the consequences of persistent unfaithfulness.",
+  "1 Chronicles":"1 Chronicles recalls Israel's history with emphasis on worship, covenant identity and David's house.",
+  "2 Chronicles":"2 Chronicles highlights the temple, leadership and the consequences of seeking or abandoning God.",
+  "Ezra":"Ezra describes the return from exile and the rebuilding of worship and communal faithfulness.",
+  "Nehemiah":"Nehemiah describes rebuilding Jerusalem and restoring the community through prayer, courage and practical work.",
+  "Esther":"Esther tells how courage and providence protect a threatened people.",
+  "Job":"Job wrestles with suffering, integrity and the limits of human understanding before God.",
+  "Psalms":"The Psalms are prayers and songs that bring praise, fear, grief, trust and hope honestly before God.",
+  "Proverbs":"Proverbs gives practical wisdom for speech, work, relationships, self-control and the fear of the Lord.",
+  "Ecclesiastes":"Ecclesiastes examines life's limits and teaches humility about what human effort can secure.",
+  "Song of Solomon":"The Song celebrates love and desire through poetic imagery.",
+  "Isaiah":"Isaiah calls God's people to trust, justice and repentance while holding out hope for God's salvation.",
+  "Jeremiah":"Jeremiah warns of covenant unfaithfulness while proclaiming God's call to return and his promise of restoration.",
+  "Lamentations":"Lamentations grieves Jerusalem's destruction while still seeking hope and mercy.",
+  "Ezekiel":"Ezekiel addresses exile, responsibility and God's promise to restore and renew his people.",
+  "Daniel":"Daniel portrays faithfulness under foreign rule and confidence in God's sovereignty.",
+  "Matthew":"Matthew presents Jesus as the promised Messiah and teaches the shape of life in God's kingdom.",
+  "Mark":"Mark presents Jesus' authority, compassion and costly call to discipleship.",
+  "Luke":"Luke highlights Jesus' saving mission, prayer, mercy and concern for the poor and excluded.",
+  "John":"John presents Jesus as the source of life and calls readers to faith, love and abiding in him.",
+  "Acts":"Acts describes the Holy Spirit empowering the early Church to witness to Jesus across cultures.",
+  "Romans":"Romans explains the gospel of grace and how faith in Christ reshapes human life and relationships.",
+  "1 Corinthians":"1 Corinthians addresses divisions and practical questions, calling the church to unity, holiness and love.",
+  "2 Corinthians":"2 Corinthians explores weakness, reconciliation and the power of God's grace in ministry.",
+  "Galatians":"Galatians defends freedom in Christ and contrasts life led by the Spirit with life ruled by the flesh.",
+  "Ephesians":"Ephesians describes the new life and unity believers have in Christ and the conduct that should follow.",
+  "Philippians":"Philippians calls believers to humility, joy and steadfastness in Christ.",
+  "Colossians":"Colossians centres life on Christ's supremacy and applies that allegiance to everyday conduct.",
+  "1 Thessalonians":"1 Thessalonians encourages a young church to live faithfully with hope in Christ's return.",
+  "2 Thessalonians":"2 Thessalonians urges steadiness, discernment and faithful work while awaiting Christ.",
+  "1 Timothy":"1 Timothy gives instruction about church life, sound teaching and godly character.",
+  "2 Timothy":"2 Timothy urges perseverance in faith and faithful teaching despite hardship.",
+  "Titus":"Titus connects sound teaching with self-control, good works and integrity.",
+  "Philemon":"Philemon appeals for reconciliation and a relationship reshaped by Christian brotherhood.",
+  "Hebrews":"Hebrews presents Jesus as the fulfilment of God's promises and calls believers to persevere in faith.",
+  "James":"James insists that genuine faith becomes visible in speech, action, patience and care for others.",
+  "1 Peter":"1 Peter encourages holiness, hope and faithful conduct under pressure.",
+  "2 Peter":"2 Peter calls believers to grow in virtue and knowledge and warns against corrupt teaching.",
+  "1 John":"1 John connects true knowledge of God with faith in Christ, obedience and practical love.",
+  "2 John":"2 John joins love with faithfulness to the truth about Christ.",
+  "3 John":"3 John commends hospitality and faithful support for those serving the truth.",
+  "Jude":"Jude urges believers to remain faithful and resist teaching that distorts the faith.",
+  "Revelation":"Revelation uses prophetic imagery to call the churches to faithful endurance and hope in God's final victory."
+ };
+ const patterns=[
+  [/image of god|image and likeness|created.*image|male and female/,"The verse grounds human dignity in God's creative act. People are not valuable because of status, strength or achievement; their worth is received from the Creator. The immediate creation account places humanity within a good world and gives people responsibility to reflect God's character in how they live and care for creation."],
+  [/peace|afraid|fear|troubled/,"The verse addresses the inner response to uncertainty. Its point is not that hardship disappears, but that fear need not have the final authority over a person's choices. In its biblical setting, peace is grounded in God's presence and faithfulness, inviting trust rather than denial of difficulty."],
+  [/love|loving|kindness|compassion|mercy|forgive|neighbor/,"The verse makes love a defining expression of faith. In the Bible, love is more than affection: it is a commitment expressed through mercy, patience, truth and practical care. Its meaning is tested in how a person treats others, especially when doing so requires humility or sacrifice."],
+  [/wisdom|understand|knowledge|instruction|teach|discern/,"The verse treats wisdom as more than information. Biblical wisdom is the ability to see life in the light of God's truth and then choose what is right. Its context calls the reader away from impulsive or self-centred judgement toward teachability and faithful action."],
+  [/work|labou?r|diligent|effort|task|hand|steadfast/,"The verse connects faith with the way ordinary responsibilities are carried out. Work is not presented as a way to earn God's love, but as a place where faithfulness, service and integrity become visible. The emphasis is on the quality and motive of the work, not simply its reward."],
+  [/wealth|rich|money|treasure|give|generous|bless|prosper|abundance|need|supply/,"The verse places material provision within a larger moral and spiritual framework. Possessions are not the measure of a person's worth, and blessing is not a guarantee of effortless wealth. The passage calls for gratitude, wise stewardship and generosity rather than greed or false security."],
+  [/heart|mind|thought|renew|think|focus|meditate/,"The verse focuses on the inner life because thoughts and desires shape outward behaviour. Biblical transformation is not cosmetic: it involves learning to desire what is true and good so that decisions and conduct change accordingly."],
+  [/pray|prayer|ask|seek|call|trust|faith|believe|hope/,"The verse describes a relationship of dependence on God rather than self-sufficiency. Faith in Scripture is not simply optimism or a formula for getting whatever one wants; it is trust expressed through prayer, obedience and perseverance even when the outcome is uncertain."],
+  [/sin|evil|tempt|anger|self.control|discipline|rule|master|impulse|desire/,"The verse recognises that inner desires and choices have real consequences. Its call is not merely to feel regret but to turn away from what is destructive and practise self-control. Biblical discipline is meant to protect freedom for what is good, not to create pride or harshness."],
+  [/change|new|create|renew|transform|grow|fruit|develop|become/,"The verse points to growth as a work that must become visible in a changed life. In its biblical sense, renewal is not self-improvement for status; it is a response to God's work that gradually reshapes character, priorities and conduct."],
+  [/humble|pride|boast|lowly|honou?r|glory|praise|thanks|thankful|gratitude/,"The verse challenges self-importance and redirects attention toward God as the source of life and goodness. Biblical humility is not self-hatred; it is truthful dependence that makes a person grateful, teachable and less driven by recognition."],
+  [/friend|relationship|together|one another|unity|community|marriage|family/,"The verse places faith in the reality of human relationships. Its teaching is meant to shape how people treat one another through honesty, patience, loyalty and service. Spiritual maturity is therefore seen not only in private belief but in the quality of shared life."],
+  [/justice|poor|oppress|right|righteous|fair|widow|orphan|stranger/,"The verse shows that righteousness includes how power and resources are used in relation to others. God's concern for justice means that worship cannot be separated from fairness, protection of the vulnerable and practical compassion."],
+  [/light|dark|path|way|walk|guide|direction|lead/,"The verse uses the image of a path or light to describe moral and spiritual direction. It is not necessarily a promise that every future detail will be revealed; it calls the reader to follow the guidance God has given and take the next faithful step."],
+  [/joy|rejoic|sing|praise|glad|delight/,"The verse presents joy as a response to God's goodness rather than a demand to feel happy at all times. Biblical praise can coexist with hardship because its foundation is God's character and faithfulness, not perfect circumstances."],
+  [/life|live|death|die|eternal/,"The verse speaks about life in a way shaped by the Bible's relationship with God. Its meaning reaches beyond immediate comfort or success and asks what kind of life is formed by trust, obedience and God's purposes."]
+ ];
+ const match=patterns.find(([re])=>re.test(t));
+ const opening=contexts[book]||"This passage belongs to the Bible's larger witness to God's relationship with humanity.";
+ const explanation=match?match[1]:"The verse should be understood as part of the argument and purpose of its biblical book. Its wording points to a truth meant to shape belief and conduct, not to be treated as an isolated slogan. The central emphasis is to receive what the text says faithfully and respond in a way consistent with the wider message of Scripture.";
+ return opening+" "+explanation+" In "+ref+", this teaching is expressed in the words: “"+String(text||"").trim()+"”";
+}
 function verseGuidance(text,ref){
  const t=String(text||"").toLowerCase();
  const themes=[
@@ -125,7 +207,7 @@ async function renderDaily(d=new Date()){
  document.getElementById("dailydate").textContent=d.toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
  verseEl.textContent="Loading today’s verse…";
  refEl.textContent=item.r+" · World English Bible (WEB)";
- document.getElementById("dailyreflection").textContent=item.f;
+ document.getElementById("dailyreflection").textContent="Loading the biblical meaning…";
  document.getElementById("dailykabbalah").textContent="Loading verse-based reflection…";
  document.getElementById("kabbalahdailyref").textContent=item.r+" · World English Bible (WEB)";
  document.getElementById("kabbalahdailytext").textContent="Today’s verse: "+item.r;
@@ -140,6 +222,7 @@ async function renderDaily(d=new Date()){
   const data=await response.json();
   if(!data.text) throw new Error("No verse text returned");
   verseEl.textContent=data.text.trim();
+  document.getElementById("dailyreflection").textContent=biblicalMeaning(data.text,item.r);
   document.getElementById("kabbalahdailytext").textContent=data.text.trim();
   const lens=kabbalisticLens(data.text,item.r);
   document.getElementById("dailykabbalah").textContent=lens;
