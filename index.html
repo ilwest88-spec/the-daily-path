@@ -25,21 +25,21 @@ footer{text-align:center;color:#777;font:11px Arial;padding:25px}
 <body>
 <header><div class="mark">✦ Walk in Wisdom ✦</div><h1>WALK IN WISDOM</h1><p>Rooted in the Word · Growing in faith</p></header>
 <nav id="nav">
-<button class="active" data-tab="today">Today</button><button data-tab="study">Bible Study</button><button data-tab="ai">AI Companion</button><button data-tab="kabbalah">Kabbalistic Lens</button><button data-tab="prayer">Prayer Journal</button><button data-tab="plan">Reading Plan</button><button data-tab="growth">My Growth</button>
+<button class="active" data-tab="today">Today</button><button data-tab="study">Verse Study</button><button data-tab="ai">AI Companion</button><button data-tab="kabbalah">Kabbalistic Lens</button><button data-tab="prayer">Prayer Journal</button><button data-tab="plan">Reading Plan</button><button data-tab="growth">My Growth</button>
 </nav>
 <main>
 <section class="section active" id="today">
 <h2>Daily Word</h2>
 <div class="card"><div class="eyebrow">365-day course · Day <span id="courseday"></span> · <span id="dailydate"></span></div><div class="verse" id="dailyverse">Loading today’s verse…</div><div class="ref" id="dailyref"></div><p class="muted">World English Bible (WEB) · Public domain. Read the verse in its surrounding paragraph and chapter.</p></div>
-<div class="card"><div class="eyebrow">What the verse means</div><p id="dailyreflection"></p></div>
+<div class="card"><div class="eyebrow">Biblical context & meaning</div><p id="dailyreflection"></p></div>
 <div class="card"><div class="eyebrow">Kabbalistic perspective</div><p id="dailykabbalah"></p><p class="muted">A comparative spiritual reflection, not Catholic doctrine or a claim that this verse has a traditional Kabbalistic commentary.</p></div>
 <div class="card"><div class="eyebrow">Bring it into everyday life</div><p id="dailypractice"></p></div>
 <div class="card"><div class="eyebrow">Today's prayer</div><p id="dailyprayer"></p></div>
 <div class="card"><div class="eyebrow">Wisdom to carry today</div><p class="quote">“You cannot always choose the first thought that appears, but you can choose whether it becomes your next action.”</p><p class="muted">A practical reminder: create a pause between impulse and response. That pause is where choice begins.</p></div>
 </section>
 <section class="section" id="study"><h2>Bible Study Companion</h2>
-<div class="card"><p class="muted">A guided study space. Enter a passage or question, then work through observation, meaning and application. This version offers prompts, not live AI-generated answers.</p>
-<label for="passage">Passage or question</label><textarea id="passage" placeholder="Example: Proverbs 13:20 — what does it mean to walk with the wise?"></textarea>
+<div class="card"><p class="muted">A guided study space. Enter a verse reference or a Bible question, then work through observation, meaning and application. This version offers prompts, not live AI-generated answers.</p>
+<label for="passage">Verse reference or question</label><textarea id="passage" placeholder="Example: Proverbs 13:20 — what does it mean to walk with the wise?"></textarea>
 <button class="btn primary" onclick="studyPrompt('observe')">What does it say?</button> <button class="btn" onclick="studyPrompt('meaning')">What does it mean?</button> <button class="btn" onclick="studyPrompt('apply')">How can I apply it?</button>
 <div class="card" id="studyout" style="display:none"></div></div></section>
 <section class="section" id="ai"><h2>AI Faith Companion</h2>
