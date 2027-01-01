@@ -25,7 +25,7 @@ footer{text-align:center;color:#777;font:11px Arial;padding:25px}
 <body>
 <header><div class="mark">✦ Walk in Wisdom ✦</div><h1>WALK IN WISDOM</h1><p>Rooted in the Word · Growing in faith</p></header>
 <nav id="nav">
-<button class="active" data-tab="today">Today</button><button data-tab="study">Verse Study</button><button data-tab="ai">AI Companion</button><button data-tab="kabbalah">Kabbalistic Lens</button><button data-tab="prayer">Prayer Journal</button>
+<button class="active" data-tab="today">Today</button><button data-tab="study">Verse Study</button><button data-tab="kabbalah">Kabbalistic Lens</button><button data-tab="prayer">Prayer Journal</button>
 </nav>
 <main>
 <section class="section active" id="today">
@@ -42,16 +42,7 @@ footer{text-align:center;color:#777;font:11px Arial;padding:25px}
 <label for="passage">Verse reference or question</label><textarea id="passage" placeholder="Example: Proverbs 13:20 — what does it mean to walk with the wise?"></textarea>
 <button class="btn primary" onclick="studyPrompt('observe')">What does it say?</button> <button class="btn" onclick="studyPrompt('meaning')">What does it mean?</button> <button class="btn" onclick="studyPrompt('apply')">How can I apply it?</button>
 <div class="card" id="studyout" style="display:none"></div></div></section>
-<section class="section" id="ai"><h2>AI Faith Companion</h2>
-<div class="card"><div class="eyebrow">A thoughtful space for questions and reflection</div>
-<p class="muted">Ask about Scripture, Catholic teaching, prayer, spiritual discipline or Kabbalah. The companion aims to distinguish Catholic doctrine from other traditions and will not pretend to replace Scripture, the Church or pastoral guidance.</p>
-<label for="aiendpoint">AI service address (set once)</label><input id="aiendpoint" type="url" placeholder="Paste your Cloudflare Worker URL here">
-<p class="muted">Your service address is saved only in this browser. Never enter your API key here.</p>
-<div id="aichat" aria-live="polite" style="max-height:420px;overflow:auto"></div>
-<label for="aiquestion">Your question</label><textarea id="aiquestion" placeholder="What does Jesus mean when he says..."></textarea>
-<button class="btn primary" id="aisend" onclick="sendAI()">Send question</button>
-<p class="muted" id="aistatus">Connect the free AI service to begin.</p></div></section>
-<section class="section" id="kabbalah"><h2>Kabbalistic Explanation</h2>
+<section class="section" id="ai"><h2>AI Fai>Kabbalistic Explanation</h2>
 <div class="card"><div class="eyebrow">Today's verse</div><p id="kabbalahdailyref" class="muted"></p><p id="kabbalahdailytext" class="quote"></p><p id="kabbalahdailymeaning"></p><p class="muted">A reflective interpretation through concepts found in Jewish Kabbalistic thought, not Catholic doctrine or a claim of authoritative traditional commentary on the verse.</p></div>
 </section>
 <section class="section" id="prayer"><h2>Prayer Journal</h2><div class="card"><label for="prayertext">Write your prayer or reflection</label><textarea id="prayertext" placeholder="Dear Lord..."></textarea><button class="btn primary" onclick="savePrayer()">Save prayer</button><div id="prayers"></div></div></section>
@@ -177,12 +168,6 @@ function savePrayer(){let t=$('#prayertext').value.trim();if(!t)return;let a=get
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderPrayers(){let a=get('ww_prayers',[]);$('#prayers').innerHTML=a.map(x=>'<div class="item"><span class="eyebrow">'+escapeHtml(x.date)+'</span><p>'+escapeHtml(x.text)+'</p></div>').join('')||'<p class="muted">Your saved prayers will appear here on this device.</p>'}
 
-// AI Companion: API calls go to your own Cloudflare Worker. Never place provider secrets in this page.
-const endpointInput=document.getElementById('aiendpoint');
-endpointInput.value=localStorage.getItem('ww_ai_endpoint')||'';
-endpointInput.addEventListener('change',()=>localStorage.setItem('ww_ai_endpoint',endpointInput.value.trim()));
-function addChat(role,text){const box=document.getElementById('aichat');const item=document.createElement('div');item.className='item';const head=document.createElement('b');head.style.color='var(--gold)';head.textContent=role==='user'?'You':'Walk in Wisdom AI';const body=document.createElement('p');body.textContent=text;item.append(head,body);box.append(item);box.scrollTop=box.scrollHeight}
-async function sendAI(){const endpoint=endpointInput.value.trim();const q=document.getElementById('aiquestion').value.trim();const status=document.getElementById('aistatus');const btn=document.getElementById('aisend');if(!endpoint){status.textContent='Paste your Cloudflare Worker URL first.';return}if(!q)return;addChat('user',q);document.getElementById('aiquestion').value='';btn.disabled=true;status.textContent='Thinking…';try{const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})});const data=await response.json();if(!response.ok)throw new Error(data.error||'The AI service could not answer.');addChat('assistant',data.reply);status.textContent='Connected';}catch(e){status.textContent='Could not connect: '+e.message;}finally{btn.disabled=false}}
 
 renderDaily();
 renderPrayers();
