@@ -30,7 +30,7 @@ footer{text-align:center;color:#777;font:11px Arial;padding:25px}
 <main>
 <section class="section active" id="today">
 <h2>Daily Word</h2>
-<div class="card"><div class="eyebrow">Verse of the day · <span id="dailydate"></span></div><div class="verse" id="dailyverse"></div><div class="ref" id="dailyref"></div></div>
+<div class="card"><div class="eyebrow">Verse of the day · <span id="dailydate"></span></div><div class="verse" id="dailyverse"></div><div class="ref" id="dailyref"></div><p class="muted">Read the passage in your Jerusalem Bible (JB). The app provides the reference and an original reflection; it does not reproduce copyrighted Bible text.</p></div>
 <div class="card"><div class="eyebrow">Reflection</div><p id="dailyreflection"></p><p><b>Put it into practice:</b> <span id="dailypractice"></span></p></div>
 <div class="card"><div class="eyebrow">Today's prayer</div><p id="dailyprayer"></p></div>
 <div class="card"><div class="eyebrow">Wisdom to carry today</div><p class="quote">“You cannot always choose the first thought that appears, but you can choose whether it becomes your next action.”</p><p class="muted">A practical reminder: create a pause between impulse and response. That pause is where choice begins.</p></div>
@@ -64,8 +64,8 @@ function dailyVerseIndex(d){return Math.floor(new Date(d.getFullYear(),d.getMont
 function renderDaily(d=new Date()){
  const item=dailyVerses[dailyVerseIndex(d)];
  document.getElementById("dailydate").textContent=d.toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
- document.getElementById("dailyverse").textContent=item.v;
- document.getElementById("dailyref").textContent=item.r+" · King James Version";
+ document.getElementById("dailyverse").textContent="Today’s Scripture reading";
+ document.getElementById("dailyref").textContent=item.r+" · Jerusalem Bible (JB)";
  document.getElementById("dailyreflection").textContent=item.f;
  document.getElementById("dailypractice").textContent=item.p;
  document.getElementById("dailyprayer").textContent=item.q;
