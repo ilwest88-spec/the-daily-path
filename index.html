@@ -21,6 +21,35 @@ textarea,input{width:100%;background:#101010;border:1px solid var(--line);border
 textarea{min-height:110px;resize:vertical}.btn{margin-top:10px}.muted{color:var(--muted);font-size:13px}.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
 a{color:var(--gold)}.quote{font-size:19px;color:var(--white);font-style:italic}.practice{border-left:2px solid var(--gold);padding-left:14px;margin-top:12px}
 footer{text-align:center;color:#777;font:11px Arial;padding:25px}
+
+/* Responsive layout: keep every section readable on phones, tablets and desktop. */
+html{min-width:0;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{min-width:0;overflow-x:hidden;overflow-wrap:anywhere}
+header{padding-top:calc(26px + env(safe-area-inset-top));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.mark{letter-spacing:clamp(2px,1vw,5px)}
+h1{font-size:clamp(21px,5vw,28px);letter-spacing:clamp(1.5px,.7vw,3px);overflow-wrap:normal}
+nav{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+nav button{flex:0 0 auto;min-height:40px}
+main{width:100%;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.card{min-width:0;padding:clamp(14px,3.5vw,20px)}
+.verse{font-size:clamp(18px,4.7vw,22px);overflow-wrap:anywhere}
+.quote{font-size:clamp(17px,4.2vw,19px)}
+.ref,.eyebrow{overflow-wrap:anywhere;line-height:1.5}
+input,textarea{min-width:0;max-width:100%;font-size:16px}
+.btn{min-height:40px;white-space:normal;max-width:100%;line-height:1.35}
+#study .btn{display:inline-flex;align-items:center;justify-content:center;margin-right:5px}
+#studyout{margin-top:16px}
+@media(max-width:480px){
+ header{padding-bottom:17px}
+ header p{font-size:10px;letter-spacing:1.2px;line-height:1.5}
+ nav{gap:6px;padding-top:9px;padding-bottom:9px}
+ nav button{padding:9px 11px;font-size:11px}
+ main{padding-top:14px}
+ h2{font-size:18px}
+ .card{margin:11px 0;border-radius:12px}
+ .eyebrow{font-size:10px;letter-spacing:1.3px}
+ #study .btn{margin:5px 5px 0 0}
+}
 </style></head>
 <body>
 <header><div class="mark">✦ Walk in Wisdom ✦</div><h1>WALK IN WISDOM</h1><p>Rooted in the Word · Growing in faith</p></header>
