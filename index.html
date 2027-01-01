@@ -30,8 +30,8 @@ footer{text-align:center;color:#777;font:11px Arial;padding:25px}
 <main>
 <section class="section active" id="today">
 <h2>Daily Word</h2>
-<div class="card"><div class="eyebrow">Verse of the day · <span id="dailydate"></span></div><div class="verse" id="dailyverse">Loading today’s Scripture…</div><div class="ref" id="dailyref"></div><p class="muted">World English Bible (WEB) · Public domain. Scripture text is provided through Bible API.</p></div>
-<div class="card"><div class="eyebrow">Explanation & biblical context</div><p id="dailyreflection"></p><p><b>Practical application:</b> <span id="dailypractice"></span></p></div>
+<div class="card"><div class="eyebrow">365-day course · Day <span id="courseday"></span> · <span id="dailydate"></span></div><div class="verse" id="dailyverse">Loading today’s chapter…</div><div class="ref" id="dailyref"></div><p class="muted">World English Bible (WEB) · Public domain. Read the full chapter and study it in context.</p></div>
+<div class="card"><div class="eyebrow">Chapter context & guided study</div><p id="dailyreflection"></p><p><b>Practical application:</b> <span id="dailypractice"></span></p></div>
 <div class="card"><div class="eyebrow">Today's prayer</div><p id="dailyprayer"></p></div>
 <div class="card"><div class="eyebrow">Wisdom to carry today</div><p class="quote">“You cannot always choose the first thought that appears, but you can choose whether it becomes your next action.”</p><p class="muted">A practical reminder: create a pause between impulse and response. That pause is where choice begins.</p></div>
 </section>
@@ -60,7 +60,7 @@ footer{text-align:center;color:#777;font:11px Arial;padding:25px}
 <div class="card"><div class="eyebrow">Explore the source tradition</div><p class="muted">For further study, read the Kabbalah Centre's explanation of <a href="https://onehouse.kabbalah.com/en/articles/glossary-restriction/" target="_blank" rel="noopener">Restriction</a> and David Ghiyam's <a href="https://davidghiyam.com/blog" target="_blank" rel="noopener">articles on Kabbalah</a>. Teachings differ across Kabbalistic traditions, so keep the context in view.</p></div>
 </section>
 <section class="section" id="prayer"><h2>Prayer Journal</h2><div class="card"><label for="prayertext">Write your prayer or reflection</label><textarea id="prayertext" placeholder="Dear Lord..."></textarea><button class="btn primary" onclick="savePrayer()">Save prayer</button><div id="prayers"></div></div></section>
-<section class="section" id="plan"><h2>7-Day Reading Plan</h2><div class="card" id="reading"></div></section>
+<section class="section" id="plan"><h2>365-Day Bible Course</h2><div class="card"><p class="muted">A guided journey through all 66 books of the Bible. Read the full chapter, note what it reveals about God and people, then complete the application and prayer in Today.</p><p id="planprogress" class="muted"></p><div id="reading"></div></div></section>
 <section class="section" id="growth"><h2>Faith in Practice</h2><div class="card"><p>Mark the habits you practised today. Progress is about consistency, not perfection.</p><div id="habits"></div><p class="muted" id="score"></p></div></section>
 </main><footer>WALK IN WISDOM · A quiet place to grow in faith</footer>
 <script src="daily-verses.js"></script>
@@ -69,13 +69,14 @@ const $=s=>document.querySelector(s);
 
 const dailyVerses=window.WW_YEAR_VERSES;
 function localDateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function dailyVerseIndex(d){return Math.floor(new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()/86400000)%dailyVerses.length}
+function dailyVerseIndex(d){const start=new Date(d.getFullYear(),0,1);return Math.min(364,Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-start)/86400000))}
 async function renderDaily(d=new Date()){
- const item=dailyVerses[dailyVerseIndex(d)];
+ const index=dailyVerseIndex(d); const item=dailyVerses[index];
+ document.getElementById("courseday").textContent=String(index+1);
  const verseEl=document.getElementById("dailyverse");
  const refEl=document.getElementById("dailyref");
  document.getElementById("dailydate").textContent=d.toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
- verseEl.textContent="Loading today’s Scripture…";
+ verseEl.textContent="Loading today’s chapter…";
  refEl.textContent=item.r+" · World English Bible (WEB)";
  document.getElementById("dailyreflection").textContent=item.f;
  document.getElementById("dailypractice").textContent=item.p;
@@ -99,8 +100,7 @@ function get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return
 function savePrayer(){let t=$('#prayertext').value.trim();if(!t)return;let a=get('ww_prayers',[]);a.unshift({date:new Date().toLocaleDateString(),text:t});localStorage.setItem('ww_prayers',JSON.stringify(a));$('#prayertext').value='';renderPrayers()}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderPrayers(){let a=get('ww_prayers',[]);$('#prayers').innerHTML=a.map(x=>'<div class="item"><span class="eyebrow">'+escapeHtml(x.date)+'</span><p>'+escapeHtml(x.text)+'</p></div>').join('')||'<p class="muted">Your saved prayers will appear here on this device.</p>'}
-const days=[['Day 1','Proverbs 1'],['Day 2','Proverbs 2'],['Day 3','Proverbs 3'],['Day 4','Psalm 23'],['Day 5','Matthew 5'],['Day 6','Matthew 6'],['Day 7','James 1']];
-function renderReading(){let done=get('ww_read',[]);$('#reading').innerHTML=days.map(([d,r],i)=>'<div class="item"><label><input style="width:auto" type="checkbox" '+(done.includes(i)?'checked':'')+' onchange="toggleRead('+i+',this.checked)"> '+d+': <b>'+r+'</b></label></div>').join('')}
+function renderReading(){let done=get('ww_read',[]);$('#reading').innerHTML=dailyVerses.map((item,i)=>'<div class="item"><label><input style="width:auto" type="checkbox" '+(done.includes(i)?'checked':'')+' onchange="toggleRead('+i+',this.checked)"> Day '+(i+1)+': <b>'+escapeHtml(item.r)+'</b></label></div>').join('');$('#planprogress').textContent=done.length+' of 365 chapters completed ('+Math.round(done.length/365*100)+'%).';}
 function toggleRead(i,v){let a=get('ww_read',[]).filter(x=>x!==i);if(v)a.push(i);localStorage.setItem('ww_read',JSON.stringify(a));renderReading()}
 const habitNames=['Read Scripture','Pray intentionally','Practise gratitude','Encourage someone','Pause before reacting','Give without seeking praise'];
 function renderHabits(){let a=get('ww_habits_'+localDateKey(new Date()),{});$('#habits').innerHTML=habitNames.map((h,i)=>'<div class="item"><label><input style="width:auto" type="checkbox" '+(a[i]?'checked':'')+' onchange="toggleHabit('+i+',this.checked)"> '+h+'</label></div>').join('');$('#score').textContent=Object.values(a).filter(Boolean).length+' of '+habitNames.length+' habits completed.'}
