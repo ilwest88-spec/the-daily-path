@@ -30,9 +30,9 @@ footer{text-align:center;color:#777;font:11px Arial;padding:25px}
 <main>
 <section class="section active" id="today">
 <h2>Daily Word</h2>
-<div class="card"><div class="eyebrow">Verse of the day</div><div class="verse">“He that walketh with wise men shall be wise: but a companion of fools shall be destroyed.”</div><div class="ref">Proverbs 13:20 · King James Version</div></div>
-<div class="card"><div class="eyebrow">Reflection</div><p>Pay attention to what you repeatedly allow into your mind. The people you listen to, the conversations you entertain and the habits you protect all shape the person you are becoming. Wisdom is not merely collecting knowledge. It is choosing truth when ego wants comfort, and choosing what is right when nobody is watching.</p><p><b>Put it into practice:</b> Identify one influence you need more of and one influence you need less of. Make one deliberate change today.</p></div>
-<div class="card"><div class="eyebrow">Today's prayer</div><p>God, give me a clear mind and a humble heart. Help me recognise what brings me closer to truth and what pulls me away from it. Teach me to pause before reacting, to choose love over ego, and to use whatever strength and blessings I have to serve others. Amen.</p></div>
+<div class="card"><div class="eyebrow">Verse of the day · <span id="dailydate"></span></div><div class="verse" id="dailyverse"></div><div class="ref" id="dailyref"></div></div>
+<div class="card"><div class="eyebrow">Reflection</div><p id="dailyreflection"></p><p><b>Put it into practice:</b> <span id="dailypractice"></span></p></div>
+<div class="card"><div class="eyebrow">Today's prayer</div><p id="dailyprayer"></p></div>
 <div class="card"><div class="eyebrow">Wisdom to carry today</div><p class="quote">“You cannot always choose the first thought that appears, but you can choose whether it becomes your next action.”</p><p class="muted">A practical reminder: create a pause between impulse and response. That pause is where choice begins.</p></div>
 </section>
 <section class="section" id="study"><h2>Bible Study Companion</h2>
@@ -56,6 +56,35 @@ footer{text-align:center;color:#777;font:11px Arial;padding:25px}
 </main><footer>WALK IN WISDOM · A quiet place to grow in faith</footer>
 <script>
 const $=s=>document.querySelector(s);
+
+const dailyVerses=[
+{v:"“Trust in the LORD with all thine heart; and lean not unto thine own understanding.”",r:"Proverbs 3:5",f:"Trust does not mean refusing to think. It means recognising that your perspective is limited and making room for God’s guidance.",p:"Before one important decision today, pause, pray and consider whether pride or fear is steering you.",q:"Lord, help me trust You beyond what I can see. Guide my decisions and give me humility when I do not have every answer. Amen."},
+{v:"“The LORD is my shepherd; I shall not want.”",r:"Psalm 23:1",f:"The image of a shepherd speaks of care, guidance and provision. You do not have to solve your entire life in one day.",p:"Focus on the next faithful step rather than worrying about every step ahead.",q:"God, guide me today. Quiet the fear that I must control everything and help me recognise the care already around me. Amen."},
+{v:"“Be still, and know that I am God.”",r:"Psalm 46:10",f:"Stillness creates room to notice what noise and constant activity can hide. You can step back without giving up.",p:"Spend five quiet minutes without your phone. Breathe, pray and let your thoughts settle.",q:"Lord, quiet my mind and help me remember that I am not carrying the world alone. Amen."},
+{v:"“This is the day which the LORD hath made; we will rejoice and be glad in it.”",r:"Psalm 118:24",f:"A meaningful life is lived in the day in front of you, not only in the future you are trying to reach.",p:"Name one thing you are grateful for and give it your full attention today.",q:"Thank You for this day. Help me meet it with gratitude, courage and an open heart. Amen."},
+{v:"“I can do all things through Christ which strengtheneth me.”",r:"Philippians 4:13",f:"Paul speaks of strength through changing circumstances, including both abundance and hardship. Faith can sustain you through either.",p:"Face one difficult responsibility with patience instead of avoiding it.",q:"Christ, strengthen me to meet today's challenges with faith, discipline and humility. Amen."},
+{v:"“Let all your things be done with charity.”",r:"1 Corinthians 16:14",f:"Love is not just a feeling. It is a standard for how you speak, decide and treat people, especially when it costs you something.",p:"Choose one interaction today where you can be more patient and generous.",q:"God, let love shape my words and actions. Help me treat others with dignity, even when I am tired or frustrated. Amen."},
+{v:"“A soft answer turneth away wrath: but grievous words stir up anger.”",r:"Proverbs 15:1",f:"You cannot control another person's reaction, but you can choose not to add fuel to a difficult moment.",p:"When tension rises, lower your voice and choose words that move the conversation forward.",q:"Lord, give me self-control in tense moments and wisdom to speak with calm and truth. Amen."},
+{v:"“Commit thy works unto the LORD, and thy thoughts shall be established.”",r:"Proverbs 16:3",f:"Bring your plans into prayer, then support them with honest effort. Faith and responsibility belong together.",p:"Choose one priority and take a clear, practical step towards it today.",q:"God, guide the work I do. Help me act with integrity and stay steady when plans change. Amen."},
+{v:"“Create in me a clean heart, O God; and renew a right spirit within me.”",r:"Psalm 51:10",f:"Growth begins with honesty. You do not need to defend every habit or mistake; you can acknowledge it and begin again.",p:"Admit one thing you need to change, without making excuses or attacking yourself.",q:"Create in me a clean heart, Lord. Renew my spirit and help me choose what is right today. Amen."},
+{v:"“Let your speech be alway with grace, seasoned with salt.”",r:"Colossians 4:6",f:"Words can either build trust or quietly damage it. Grace does not require dishonesty; it asks you to speak truth with care.",p:"Before sending a message, ask whether it is truthful, necessary and respectful.",q:"Lord, guide my speech. Let my words be honest, thoughtful and encouraging. Amen."},
+{v:"“For where your treasure is, there will your heart be also.”",r:"Matthew 6:21",f:"Your calendar, attention and spending often reveal what you value more clearly than your intentions do.",p:"Look at where your time went yesterday and make one adjustment that reflects your real priorities.",q:"God, help me invest my time and attention in what matters and not be ruled by temporary things. Amen."},
+{v:"“Let us not be weary in well doing: for in due season we shall reap, if we faint not.”",r:"Galatians 6:9",f:"Good work can feel invisible for a while. Consistency matters even when results are slow.",p:"Continue one worthwhile habit today, even if you do not feel motivated.",q:"Lord, give me patience to keep doing good. Help me stay faithful without becoming discouraged. Amen."},
+{v:"“The fear of the LORD is the beginning of wisdom: and the knowledge of the holy is understanding.”",r:"Proverbs 9:10",f:"Biblical wisdom begins with reverence for God, not with believing you already know everything.",p:"Approach one situation as a learner. Listen carefully before deciding you are right.",q:"God, make me teachable. Give me wisdom, discernment and a humble heart. Amen."},
+{v:"“Be ye kind one to another, tenderhearted, forgiving one another.”",r:"Ephesians 4:32",f:"Kindness and forgiveness do not mean accepting harm or abandoning healthy boundaries. They mean refusing to let bitterness shape your character.",p:"Take one small step towards kindness, or begin releasing a resentment you no longer want to carry.",q:"Lord, soften my heart without taking away my discernment. Help me practise kindness and find a healthy path towards forgiveness. Amen."}
+];
+function localDateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function dailyVerseIndex(d){return Math.floor(new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()/86400000)%dailyVerses.length}
+function renderDaily(d=new Date()){
+ const item=dailyVerses[dailyVerseIndex(d)];
+ document.getElementById("dailydate").textContent=d.toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+ document.getElementById("dailyverse").textContent=item.v;
+ document.getElementById("dailyref").textContent=item.r+" · King James Version";
+ document.getElementById("dailyreflection").textContent=item.f;
+ document.getElementById("dailypractice").textContent=item.p;
+ document.getElementById("dailyprayer").textContent=item.q;
+}
+
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('#'+b.dataset.tab).classList.add('active')});
 function studyPrompt(type){let p=$('#passage').value.trim();if(!p){$('#studyout').style.display='block';$('#studyout').textContent='Enter a Bible passage or question first.';return}let q={observe:'Read the passage slowly. Who is speaking? Who is being addressed? What words, commands, promises or contrasts stand out? Write down what the text actually says before interpreting it.',meaning:'Consider the surrounding verses and the wider chapter. What did this mean to its first readers? What does it reveal about God, people, wisdom, sin, grace or faith? Avoid forcing the passage to say more than it does.',apply:'What truth should shape your attitude or choices? Is there something to obey, change, confess, believe or give thanks for? Write one practical action you can take today.'};$('#studyout').style.display='block';$('#studyout').textContent=q[type]+' Your passage: '+p}
 function get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
@@ -66,7 +95,8 @@ const days=[['Day 1','Proverbs 1'],['Day 2','Proverbs 2'],['Day 3','Proverbs 3']
 function renderReading(){let done=get('ww_read',[]);$('#reading').innerHTML=days.map(([d,r],i)=>'<div class="item"><label><input style="width:auto" type="checkbox" '+(done.includes(i)?'checked':'')+' onchange="toggleRead('+i+',this.checked)"> '+d+': <b>'+r+'</b></label></div>').join('')}
 function toggleRead(i,v){let a=get('ww_read',[]).filter(x=>x!==i);if(v)a.push(i);localStorage.setItem('ww_read',JSON.stringify(a));renderReading()}
 const habitNames=['Read Scripture','Pray intentionally','Practise gratitude','Encourage someone','Pause before reacting','Give without seeking praise'];
-function renderHabits(){let a=get('ww_habits',{});$('#habits').innerHTML=habitNames.map((h,i)=>'<div class="item"><label><input style="width:auto" type="checkbox" '+(a[i]?'checked':'')+' onchange="toggleHabit('+i+',this.checked)"> '+h+'</label></div>').join('');$('#score').textContent=Object.values(a).filter(Boolean).length+' of '+habitNames.length+' habits completed.'}
-function toggleHabit(i,v){let a=get('ww_habits',{});a[i]=v;localStorage.setItem('ww_habits',JSON.stringify(a));renderHabits()}
+function renderHabits(){let a=get('ww_habits_'+localDateKey(new Date()),{});$('#habits').innerHTML=habitNames.map((h,i)=>'<div class="item"><label><input style="width:auto" type="checkbox" '+(a[i]?'checked':'')+' onchange="toggleHabit('+i+',this.checked)"> '+h+'</label></div>').join('');$('#score').textContent=Object.values(a).filter(Boolean).length+' of '+habitNames.length+' habits completed.'}
+function toggleHabit(i,v){let key='ww_habits_'+localDateKey(new Date());let a=get(key,{});a[i]=v;localStorage.setItem(key,JSON.stringify(a));renderHabits()}
+renderDaily();
 renderPrayers();renderReading();renderHabits();
 </script></body></html>
