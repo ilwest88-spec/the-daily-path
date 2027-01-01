@@ -3,7 +3,8 @@
 A free, mobile-friendly starter web app for Scripture, prayer, Kabbalistic reflection and practical spiritual growth.
 
 ## Features
-- Daily King James Version verse, reflection and prayer
+- Daily World English Bible (WEB) verse text, reflection and prayer
+- WEB text loaded live from the free Bible API; the WEB is public domain
 - Guided Bible study prompts
 - Kabbalah & Practical Wisdom section covering Light and the Vessel, Restriction, Receiving to Share, Certainty and Tikkun
 - Personal prayer journal
