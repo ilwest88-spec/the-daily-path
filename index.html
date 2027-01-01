@@ -15,7 +15,7 @@ main{max-width:780px;margin:auto;padding:20px 16px 50px}.section{display:none}.s
 h2{font:bold 20px Arial;letter-spacing:1px;color:var(--gold);margin:10px 0 16px}h3{font:bold 16px Arial;color:var(--gold);margin:0 0 8px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
 .eyebrow{font:11px Arial;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
-.verse{font-size:22px;line-height:1.5;margin:12px 0}.ref{font:12px Arial;color:var(--muted)}
+.verse{font-size:22px;line-height:1.5;margin:12px 0}.ref{font:12px Arial;color:var(--muted)}.verse-navigation{display:flex;align-items:center;justify-content:center;gap:22px;margin:18px 0 4px}.slide-arrow{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;background:#101010;color:var(--gold);font:30px/1 Georgia;cursor:pointer;display:grid;place-items:center}.slide-arrow:disabled{opacity:.25;cursor:default}
 p{margin:10px 0}label{display:block;color:var(--muted);font:12px Arial;margin:14px 0 6px}
 textarea,input{width:100%;background:#101010;border:1px solid var(--line);border-radius:9px;color:var(--white);padding:12px;font:15px Georgia}
 textarea{min-height:110px;resize:vertical}.btn{margin-top:10px}.muted{color:var(--muted);font-size:13px}.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
@@ -59,15 +59,7 @@ input,textarea{min-width:0;max-width:100%;font-size:16px}
 <main>
 <section class="section active" id="today">
 <h2>Daily Word</h2>
-<div class="card"><div class="eyebrow">365-day course · Day <span id="courseday"></span> · <span id="dailydate"></span></div><div class="verse" id="dailyverse">Loading today’s verse…</div><div class="ref" id="dailyref"></div><p class="muted">World English Bible (WEB) · Public domain. Read the verse in its surrounding paragraph and chapter.</p></div>
-<div class="card" id="previousdaycard">
- <div class="eyebrow">Previous day's verse</div>
- <div class="verse" id="previousverse">Loading previous verse…</div>
- <div class="ref" id="previousref"></div>
- <p class="muted" id="previousdate"></p>
- <button class="btn" id="showprevious" type="button">View previous day's study</button>
- <div id="previousstudy" style="display:none;margin-top:14px"></div>
-</div>
+<div class="card"><div class="eyebrow">365-day course · Day <span id="courseday"></span> · <span id="dailydate"></span></div><div class="verse" id="dailyverse">Loading today’s verse…</div><div class="ref" id="dailyref"></div><div class="verse-navigation"><button class="slide-arrow" id="previousday" type="button" aria-label="Previous day" title="Previous day">‹</button><span class="muted" id="daystatus">Today</span><button class="slide-arrow" id="nextday" type="button" aria-label="Next day" title="Next day" disabled>›</button></div><p class="muted">World English Bible (WEB) · Public domain. Read the verse in its surrounding paragraph and chapter.</p></div>
 <div class="card"><div class="eyebrow">Biblical context & meaning</div><p id="dailyreflection"></p></div>
 <div class="card"><div class="eyebrow">Kabbalistic perspective</div><p id="dailykabbalah"></p><p class="muted">A comparative spiritual reflection, not Catholic doctrine or a claim that this verse has a traditional Kabbalistic commentary.</p></div>
 <div class="card"><div class="eyebrow">Bring it into everyday life</div><p id="dailypractice"></p></div>
@@ -293,8 +285,12 @@ async function loadPreviousDay(d=new Date()){
   verseEl.textContent="The previous day's verse could not load. Please try again.";
  }
 }
-async function renderDaily(d=new Date()){
+let viewedDayOffset=0;
+function selectedDailyDate(){const now=new Date();return new Date(now.getFullYear(),now.getMonth(),now.getDate()+viewedDayOffset)}
+function updateDayNavigation(){const prev=document.getElementById("previousday");const next=document.getElementById("nextday");const dayStatus=document.getElementById("daystatus");if(!prev||!next)return;prev.disabled=courseDayNumber(selectedDailyDate())<=1;next.disabled=viewedDayOffset>=0;dayStatus.textContent=viewedDayOffset===0?"Today":viewedDayOffset===-1?"Previous day":Math.abs(viewedDayOffset)+" days ago"}
+async function renderDaily(d=selectedDailyDate()){
  const index=dailyVerseIndex(d); const item=dailyVerses[index];
+ updateDayNavigation();
  document.getElementById("courseday").textContent=String(((courseDayNumber(d)-1)%dailyVerses.length)+1);
  const verseEl=document.getElementById("dailyverse");
  const refEl=document.getElementById("dailyref");
@@ -400,8 +396,9 @@ function renderPrayers(){let a=get('ww_prayers',[]);$('#prayers').innerHTML=a.ma
 
 
 renderDaily();
-loadPreviousDay();
 renderPrayers();
+document.getElementById("previousday").addEventListener("click",()=>{if(courseDayNumber(selectedDailyDate())<=1)return;viewedDayOffset--;renderDaily()});
+document.getElementById("nextday").addEventListener("click",()=>{if(viewedDayOffset>=0)return;viewedDayOffset++;renderDaily()});
 // Refresh at local midnight and when the page becomes visible again.
 let dailyRefreshTimer;
 function scheduleDailyRefresh(){
@@ -411,5 +408,5 @@ function scheduleDailyRefresh(){
  dailyRefreshTimer=setTimeout(()=>{renderDaily();scheduleDailyRefresh()},nextMidnight-now+250);
 }
 scheduleDailyRefresh();
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){renderDaily();loadPreviousDay();scheduleDailyRefresh()}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){renderDaily();scheduleDailyRefresh()}});
 </script></body></html>
