@@ -38,8 +38,8 @@ footer{text-align:center;color:#777;font:11px Arial;padding:25px}
 <div class="card"><div class="eyebrow">Wisdom to carry today</div><p class="quote" id="dailywisdom">Loading a thought from today’s verse…</p><p class="muted" id="dailywisdomnote"></p></div>
 </section>
 <section class="section" id="study"><h2>Bible Study Companion</h2>
-<div class="card"><p class="muted">A guided study space. Enter a verse reference or a Bible question, then work through observation, meaning and application. This version offers prompts, not live AI-generated answers.</p>
-<label for="passage">Verse reference or question</label><textarea id="passage" placeholder="Example: Proverbs 13:20 — what does it mean to walk with the wise?"></textarea>
+<div class="card"><p class="muted">Enter a Bible reference to load the full passage, then study what it says, what it means in context and how to apply it.</p>
+<label for="passage">Bible reference</label><input id="passage" type="text" placeholder="Example: John 15:5 or Proverbs 3:5-6">
 <button class="btn primary" onclick="studyPrompt('observe')">What does it say?</button> <button class="btn" onclick="studyPrompt('meaning')">What does it mean?</button> <button class="btn" onclick="studyPrompt('apply')">How can I apply it?</button>
 <div class="card" id="studyout" style="display:none"></div></div></section>
 <section class="section" id="kabbalah"><h2>Kabbalistic Explanation</h2>
