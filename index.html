@@ -25,7 +25,7 @@ footer{text-align:center;color:#777;font:11px Arial;padding:25px}
 <body>
 <header><div class="mark">✦ Walk in Wisdom ✦</div><h1>WALK IN WISDOM</h1><p>Rooted in the Word · Growing in faith</p></header>
 <nav id="nav">
-<button class="active" data-tab="today">Today</button><button data-tab="study">Verse Study</button><button data-tab="ai">AI Companion</button><button data-tab="kabbalah">Kabbalistic Lens</button><button data-tab="prayer">Prayer Journal</button><button data-tab="plan">Reading Plan</button><button data-tab="growth">My Growth</button>
+<button class="active" data-tab="today">Today</button><button data-tab="study">Verse Study</button><button data-tab="ai">AI Companion</button><button data-tab="kabbalah">Kabbalistic Lens</button><button data-tab="prayer">Prayer Journal</button>
 </nav>
 <main>
 <section class="section active" id="today">
@@ -55,8 +55,8 @@ footer{text-align:center;color:#777;font:11px Arial;padding:25px}
 <div class="card"><div class="eyebrow">Today's verse</div><p id="kabbalahdailyref" class="muted"></p><p id="kabbalahdailytext" class="quote"></p><p id="kabbalahdailymeaning"></p><p class="muted">A reflective interpretation through concepts found in Jewish Kabbalistic thought, not Catholic doctrine or a claim of authoritative traditional commentary on the verse.</p></div>
 </section>
 <section class="section" id="prayer"><h2>Prayer Journal</h2><div class="card"><label for="prayertext">Write your prayer or reflection</label><textarea id="prayertext" placeholder="Dear Lord..."></textarea><button class="btn primary" onclick="savePrayer()">Save prayer</button><div id="prayers"></div></div></section>
-<section class="section" id="plan"><h2>365-Day Bible Course</h2><div class="card"><p class="muted">A 365-day journey of one selected verse each day, with biblical context, a Kabbalistic reflective lens and practical application.</p><p id="planprogress" class="muted"></p><div id="reading"></div></div></section>
-<section class="section" id="growth"><h2>Faith in Practice</h2><div class="card"><p>Mark the habits you practised today. Progress is about consistency, not perfection.</p><div id="habits"></div><p class="muted" id="score"></p></div></section>
+
+
 </main><footer>WALK IN WISDOM · A quiet place to grow in faith</footer>
 <script src="daily-verses.js"></script>
 <script>
@@ -96,11 +96,6 @@ function get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return
 function savePrayer(){let t=$('#prayertext').value.trim();if(!t)return;let a=get('ww_prayers',[]);a.unshift({date:new Date().toLocaleDateString(),text:t});localStorage.setItem('ww_prayers',JSON.stringify(a));$('#prayertext').value='';renderPrayers()}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderPrayers(){let a=get('ww_prayers',[]);$('#prayers').innerHTML=a.map(x=>'<div class="item"><span class="eyebrow">'+escapeHtml(x.date)+'</span><p>'+escapeHtml(x.text)+'</p></div>').join('')||'<p class="muted">Your saved prayers will appear here on this device.</p>'}
-function renderReading(){let done=get('ww_read',[]);$('#reading').innerHTML=dailyVerses.map((item,i)=>'<div class="item"><label><input style="width:auto" type="checkbox" '+(done.includes(i)?'checked':'')+' onchange="toggleRead('+i+',this.checked)"> Day '+(i+1)+': <b>'+escapeHtml(item.r)+'</b></label></div>').join('');$('#planprogress').textContent=done.length+' of 365 daily verses completed ('+Math.round(done.length/365*100)+'%).';}
-function toggleRead(i,v){let a=get('ww_read',[]).filter(x=>x!==i);if(v)a.push(i);localStorage.setItem('ww_read',JSON.stringify(a));renderReading()}
-const habitNames=['Read Scripture','Pray intentionally','Practise gratitude','Encourage someone','Pause before reacting','Give without seeking praise'];
-function renderHabits(){let a=get('ww_habits_'+localDateKey(new Date()),{});$('#habits').innerHTML=habitNames.map((h,i)=>'<div class="item"><label><input style="width:auto" type="checkbox" '+(a[i]?'checked':'')+' onchange="toggleHabit('+i+',this.checked)"> '+h+'</label></div>').join('');$('#score').textContent=Object.values(a).filter(Boolean).length+' of '+habitNames.length+' habits completed.'}
-function toggleHabit(i,v){let key='ww_habits_'+localDateKey(new Date());let a=get(key,{});a[i]=v;localStorage.setItem(key,JSON.stringify(a));renderHabits()}
 
 // AI Companion: API calls go to your own Cloudflare Worker. Never place provider secrets in this page.
 const endpointInput=document.getElementById('aiendpoint');
@@ -110,5 +105,5 @@ function addChat(role,text){const box=document.getElementById('aichat');const it
 async function sendAI(){const endpoint=endpointInput.value.trim();const q=document.getElementById('aiquestion').value.trim();const status=document.getElementById('aistatus');const btn=document.getElementById('aisend');if(!endpoint){status.textContent='Paste your Cloudflare Worker URL first.';return}if(!q)return;addChat('user',q);document.getElementById('aiquestion').value='';btn.disabled=true;status.textContent='Thinking…';try{const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})});const data=await response.json();if(!response.ok)throw new Error(data.error||'The AI service could not answer.');addChat('assistant',data.reply);status.textContent='Connected';}catch(e){status.textContent='Could not connect: '+e.message;}finally{btn.disabled=false}}
 
 renderDaily();
-renderPrayers();renderReading();renderHabits();
+renderPrayers();
 </script></body></html>
