@@ -102,7 +102,7 @@ function courseDayNumber(d){
  if(start>today) return 1;
  return Math.floor((today-start)/86400000)+1;
 }
-function dailyVerseIndex(d){return (courseDayNumber(d)-1)%dailyVerses.length}
+function dailyVerseIndex(d){const startKey=localStorage.getItem("ww_course_start_date");const start= startKey?localMidnight(startKey):localMidnight(localDateKey(d));const day=Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-start)/86400000);return ((day%dailyVerses.length)+dailyVerses.length)%dailyVerses.length}
 function kabbalisticLens(text,ref){
  const t=String(text||"").toLowerCase();
  const lenses=[
@@ -287,7 +287,7 @@ async function loadPreviousDay(d=new Date()){
 }
 let viewedDayOffset=0;
 function selectedDailyDate(){const now=new Date();return new Date(now.getFullYear(),now.getMonth(),now.getDate()+viewedDayOffset)}
-function updateDayNavigation(){const prev=document.getElementById("previousday");const next=document.getElementById("nextday");const dayStatus=document.getElementById("daystatus");if(!prev||!next)return;prev.disabled=courseDayNumber(selectedDailyDate())<=1;next.disabled=viewedDayOffset>=0;dayStatus.textContent=viewedDayOffset===0?"Today":viewedDayOffset===-1?"Previous day":Math.abs(viewedDayOffset)+" days ago"}
+function updateDayNavigation(){const prev=document.getElementById("previousday");const next=document.getElementById("nextday");const dayStatus=document.getElementById("daystatus");if(!prev||!next)return;prev.disabled=false;next.disabled=viewedDayOffset>=0;dayStatus.textContent=viewedDayOffset===0?"Today":viewedDayOffset===-1?"Previous day":Math.abs(viewedDayOffset)+" days ago"}
 async function renderDaily(d=selectedDailyDate()){
  const index=dailyVerseIndex(d); const item=dailyVerses[index];
  updateDayNavigation();
@@ -397,7 +397,7 @@ function renderPrayers(){let a=get('ww_prayers',[]);$('#prayers').innerHTML=a.ma
 
 renderDaily();
 renderPrayers();
-document.getElementById("previousday").addEventListener("click",()=>{if(courseDayNumber(selectedDailyDate())<=1)return;viewedDayOffset--;renderDaily()});
+document.getElementById("previousday").addEventListener("click",()=>{viewedDayOffset--;renderDaily()});
 document.getElementById("nextday").addEventListener("click",()=>{if(viewedDayOffset>=0)return;viewedDayOffset++;renderDaily()});
 // Refresh at local midnight and when the page becomes visible again.
 let dailyRefreshTimer;
