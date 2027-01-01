@@ -73,7 +73,11 @@ async function renderDaily(d=new Date()){
  document.getElementById("dailydate").textContent=d.toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
  verseEl.textContent="Loading today’s verse…";
  refEl.textContent=item.r+" · World English Bible (WEB)";
- document.getElementById("dailyreflection").textContent=item.f;\n document.getElementById("dailykabbalah").textContent=item.k;\n document.getElementById("kabbalahdailyref").textContent=item.r+" · World English Bible (WEB)";\n document.getElementById("kabbalahdailytext").textContent="Today’s verse: "+item.r;\n document.getElementById("kabbalahdailymeaning").textContent=item.k;
+ document.getElementById("dailyreflection").textContent=item.f;
+ document.getElementById("dailykabbalah").textContent=item.k;
+ document.getElementById("kabbalahdailyref").textContent=item.r+" · World English Bible (WEB)";
+ document.getElementById("kabbalahdailytext").textContent="Today’s verse: "+item.r;
+ document.getElementById("kabbalahdailymeaning").textContent=item.k;
  document.getElementById("dailypractice").textContent=item.p;
  document.getElementById("dailyprayer").textContent=item.q;
  try{
