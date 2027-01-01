@@ -64,10 +64,26 @@ const $=s=>document.querySelector(s);
 
 const dailyVerses=window.WW_YEAR_VERSES;
 function localDateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function dailyVerseIndex(d){const start=new Date(d.getFullYear(),0,1);return Math.min(364,Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-start)/86400000))}
+function localMidnight(key){const [y,m,day]=key.split("-").map(Number);return new Date(y,m-1,day)}
+function courseDayNumber(d){
+ const today=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+ let startKey=localStorage.getItem("ww_course_start_date");
+ if(!startKey||!/^\\d{4}-\\d{2}-\\d{2}$/.test(startKey)){
+  startKey=localDateKey(d);
+  localStorage.setItem("ww_course_start_date",startKey);
+ }
+ const start=localMidnight(startKey);
+ if(Number.isNaN(start.getTime())||start>today){
+  startKey=localDateKey(d);
+  localStorage.setItem("ww_course_start_date",startKey);
+  return 1;
+ }
+ return Math.floor((today-start)/86400000)+1;
+}
+function dailyVerseIndex(d){return (courseDayNumber(d)-1)%dailyVerses.length}
 async function renderDaily(d=new Date()){
  const index=dailyVerseIndex(d); const item=dailyVerses[index];
- document.getElementById("courseday").textContent=String(index+1);
+ document.getElementById("courseday").textContent=String(((courseDayNumber(d)-1)%dailyVerses.length)+1);
  const verseEl=document.getElementById("dailyverse");
  const refEl=document.getElementById("dailyref");
  document.getElementById("dailydate").textContent=d.toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
@@ -110,4 +126,14 @@ async function sendAI(){const endpoint=endpointInput.value.trim();const q=docume
 
 renderDaily();
 renderPrayers();
+// Refresh at local midnight and when the page becomes visible again.
+let dailyRefreshTimer;
+function scheduleDailyRefresh(){
+ clearTimeout(dailyRefreshTimer);
+ const now=new Date();
+ const nextMidnight=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
+ dailyRefreshTimer=setTimeout(()=>{renderDaily();scheduleDailyRefresh()},nextMidnight-now+250);
+}
+scheduleDailyRefresh();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){renderDaily();scheduleDailyRefresh()}});
 </script></body></html>
