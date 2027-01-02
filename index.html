@@ -90,13 +90,16 @@ function readCourseStart(){let key="";try{key=localStorage.getItem("ww_course_st
 function saveCourseStart(key){try{localStorage.setItem("ww_course_start_date",key)}catch(e){}try{document.cookie="ww_course_start_date="+encodeURIComponent(key)+"; max-age=31536000; path=/; SameSite=Lax"}catch(e){}}
 const COURSE_START_DATE="2027-01-01";
 function ensureCourseStart(){saveCourseStart(COURSE_START_DATE);return COURSE_START_DATE}
+function calendarDayNumber(d){return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)}
 function courseDayNumber(d){
- const today=new Date(d.getFullYear(),d.getMonth(),d.getDate());
- const start=localMidnight(ensureCourseStart());
- if(start>today)return 1;
- return Math.floor((today-start)/86400000)+1;
+ const [y,m,day]=ensureCourseStart().split("-").map(Number);
+ return Math.max(1,calendarDayNumber(d)-Math.floor(Date.UTC(y,m-1,day)/86400000)+1);
 }
-function dailyVerseIndex(d){const start=localMidnight(ensureCourseStart(d));const day=Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-start)/86400000);return ((day%dailyVerses.length)+dailyVerses.length)%dailyVerses.length}
+function dailyVerseIndex(d){
+ const [y,m,day]=ensureCourseStart().split("-").map(Number);
+ const offset=calendarDayNumber(d)-Math.floor(Date.UTC(y,m-1,day)/86400000);
+ return ((offset%dailyVerses.length)+dailyVerses.length)%dailyVerses.length;
+}
 function kabbalisticLens(text,ref){
  const t=String(text||"").toLowerCase();
  const lenses=[
