@@ -88,7 +88,8 @@ function localMidnight(key){const [y,m,day]=key.split("-").map(Number);return ne
 function validCourseStart(key){return typeof key==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(key)&&!Number.isNaN(localMidnight(key).getTime())}
 function readCourseStart(){let key="";try{key=localStorage.getItem("ww_course_start_date")||""}catch(e){}if(validCourseStart(key))return key;const match=document.cookie.match(/(?:^|; )ww_course_start_date=([^;]+)/);if(match){try{key=decodeURIComponent(match[1])}catch(e){key=""}}return validCourseStart(key)?key:""}
 function saveCourseStart(key){try{localStorage.setItem("ww_course_start_date",key)}catch(e){}try{document.cookie="ww_course_start_date="+encodeURIComponent(key)+"; max-age=31536000; path=/; SameSite=Lax"}catch(e){}}
-function ensureCourseStart(d=new Date()){let key=readCourseStart();if(!validCourseStart(key)){key=localDateKey(d);saveCourseStart(key)}else{saveCourseStart(key)}return key}
+const COURSE_START_DATE="2027-01-01";
+function ensureCourseStart(){saveCourseStart(COURSE_START_DATE);return COURSE_START_DATE}
 function courseDayNumber(d){
  const today=new Date(d.getFullYear(),d.getMonth(),d.getDate());
  const start=localMidnight(ensureCourseStart());
@@ -283,7 +284,22 @@ function selectedDailyDate(){const now=new Date();return new Date(now.getFullYea
 function updateDayNavigation(){const prev=document.getElementById("previousday");const next=document.getElementById("nextday");const dayStatus=document.getElementById("daystatus");if(!prev||!next)return;prev.disabled=false;prev.removeAttribute("disabled");next.disabled=viewedDayOffset>=0;dayStatus.textContent=viewedDayOffset===0?"Today":viewedDayOffset===-1?"Previous day":Math.abs(viewedDayOffset)+" days ago"}
 function showPreviousDay(){viewedDayOffset=Math.min(-1,viewedDayOffset-1);renderDaily()}
 function showNextDay(){if(viewedDayOffset>=0)return;viewedDayOffset=Math.min(0,viewedDayOffset+1);renderDaily()}
+const verseTextCacheKey="ww_web_verse_cache_v1";
+let dailyRenderSequence=0;
+function readVerseCache(ref){try{const cache=JSON.parse(localStorage.getItem(verseTextCacheKey)||"{}");return cache[ref]||""}catch(e){return ""}}
+function writeVerseCache(ref,text){try{const cache=JSON.parse(localStorage.getItem(verseTextCacheKey)||"{}");cache[ref]=text;localStorage.setItem(verseTextCacheKey,JSON.stringify(cache))}catch(e){}}
+async function fetchVerseText(ref){
+ const cached=readVerseCache(ref);
+ if(cached)return {text:cached,reference:ref,cached:true};
+ const response=await fetch("https://bible-api.com/"+encodeURIComponent(ref)+"?translation=web");
+ if(!response.ok)throw new Error("Scripture service unavailable");
+ const data=await response.json();
+ if(!data.text)throw new Error("No verse text returned");
+ writeVerseCache(ref,data.text.trim());
+ return data;
+}
 async function renderDaily(d=selectedDailyDate()){
+ const renderId=++dailyRenderSequence;
  const index=dailyVerseIndex(d); const item=dailyVerses[index];
  updateDayNavigation();
  document.getElementById("courseday").textContent=String(((courseDayNumber(d)-1)%dailyVerses.length)+1);
@@ -302,10 +318,8 @@ async function renderDaily(d=selectedDailyDate()){
  document.getElementById("dailywisdom").textContent="Preparing wisdom from today’s verse…";
  document.getElementById("dailywisdomnote").textContent="";
  try{
-  const response=await fetch("https://bible-api.com/"+encodeURIComponent(item.r)+"?translation=web");
-  if(!response.ok) throw new Error("Scripture service unavailable");
-  const data=await response.json();
-  if(!data.text) throw new Error("No verse text returned");
+  const data=await fetchVerseText(item.r);
+  if(renderId!==dailyRenderSequence)return;
   verseEl.textContent=data.text.trim();
   document.getElementById("dailyreflection").textContent=biblicalMeaning(data.text,item.r);
   document.getElementById("kabbalahdailytext").textContent=data.text.trim();
@@ -319,7 +333,24 @@ async function renderDaily(d=selectedDailyDate()){
   document.getElementById("dailywisdomnote").textContent="Today’s focus: "+guidance.theme+". Drawn from "+item.r+"; read the surrounding passage for its full context.";
   refEl.textContent=(data.reference||item.r)+" · World English Bible (WEB)";
  }catch(error){
-  verseEl.textContent="The verse could not load just now. Please refresh to try again.";
+  if(renderId!==dailyRenderSequence)return;
+  const cached=readVerseCache(item.r);
+  if(cached){
+   const guidance=verseGuidance(cached,item.r);
+   verseEl.textContent=cached;
+   document.getElementById("dailyreflection").textContent=biblicalMeaning(cached,item.r);
+   const lens=kabbalisticLens(cached,item.r);
+   document.getElementById("dailykabbalah").textContent=lens;
+   document.getElementById("kabbalahdailytext").textContent=cached;
+   document.getElementById("kabbalahdailymeaning").textContent=lens;
+   document.getElementById("dailypractice").textContent=guidance.action;
+   document.getElementById("dailyprayer").textContent=guidance.prayer;
+   document.getElementById("dailywisdom").textContent="“"+guidance.wisdom+"”";
+   document.getElementById("dailywisdomnote").textContent="Today’s focus: "+guidance.theme+". Drawn from "+item.r+"; read the surrounding passage for its full context.";
+   refEl.textContent=item.r+" · World English Bible (WEB) · Saved copy";
+  }else{
+   verseEl.textContent="The verse could not load just now. Please refresh to try again.";
+  }
   refEl.textContent=item.r+" · World English Bible (WEB)";
  }
 }
@@ -399,7 +430,7 @@ function scheduleDailyRefresh(){
  clearTimeout(dailyRefreshTimer);
  const now=new Date();
  const nextMidnight=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
- dailyRefreshTimer=setTimeout(()=>{renderDaily();scheduleDailyRefresh()},nextMidnight-now+250);
+ dailyRefreshTimer=setTimeout(()=>{viewedDayOffset=0;renderDaily();scheduleDailyRefresh()},nextMidnight-now+250);
 }
 scheduleDailyRefresh();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){renderDaily();scheduleDailyRefresh()}});
