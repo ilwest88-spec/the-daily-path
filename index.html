@@ -85,24 +85,17 @@ const $=s=>document.querySelector(s);
 const dailyVerses=window.WW_YEAR_VERSES;
 function localDateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function localMidnight(key){const [y,m,day]=key.split("-").map(Number);return new Date(y,m-1,day)}
+function validCourseStart(key){return typeof key==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(key)&&!Number.isNaN(localMidnight(key).getTime())}
+function readCourseStart(){let key="";try{key=localStorage.getItem("ww_course_start_date")||""}catch(e){}if(validCourseStart(key))return key;const match=document.cookie.match(/(?:^|; )ww_course_start_date=([^;]+)/);if(match){try{key=decodeURIComponent(match[1])}catch(e){key=""}}return validCourseStart(key)?key:""}
+function saveCourseStart(key){try{localStorage.setItem("ww_course_start_date",key)}catch(e){}try{document.cookie="ww_course_start_date="+encodeURIComponent(key)+"; max-age=31536000; path=/; SameSite=Lax"}catch(e){}}
+function ensureCourseStart(d=new Date()){let key=readCourseStart();if(!validCourseStart(key)){key=localDateKey(d);saveCourseStart(key)}else{saveCourseStart(key)}return key}
 function courseDayNumber(d){
  const today=new Date(d.getFullYear(),d.getMonth(),d.getDate());
- let startKey=localStorage.getItem("ww_course_start_date");
- if(!startKey||!/^\d{4}-\d{2}-\d{2}$/.test(startKey)){
-  startKey=localDateKey(d);
-  localStorage.setItem("ww_course_start_date",startKey);
- }
- const start=localMidnight(startKey);
- if(Number.isNaN(start.getTime())) {
-  startKey=localDateKey(d);
-  localStorage.setItem("ww_course_start_date",startKey);
-  return 1;
- }
- // Dates before the user's first course day must never reset the saved start date.
- if(start>today) return 1;
+ const start=localMidnight(ensureCourseStart());
+ if(start>today)return 1;
  return Math.floor((today-start)/86400000)+1;
 }
-function dailyVerseIndex(d){const startKey=localStorage.getItem("ww_course_start_date");const start= startKey?localMidnight(startKey):localMidnight(localDateKey(d));const day=Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-start)/86400000);return ((day%dailyVerses.length)+dailyVerses.length)%dailyVerses.length}
+function dailyVerseIndex(d){const start=localMidnight(ensureCourseStart(d));const day=Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-start)/86400000);return ((day%dailyVerses.length)+dailyVerses.length)%dailyVerses.length}
 function kabbalisticLens(text,ref){
  const t=String(text||"").toLowerCase();
  const lenses=[
