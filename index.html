@@ -54,7 +54,7 @@ input,textarea{min-width:0;max-width:100%;font-size:16px}
 <body>
 <header><div class="mark">✦ Walk in Wisdom ✦</div><h1>WALK IN WISDOM</h1><p>Rooted in the Word · Growing in faith</p></header>
 <nav id="nav">
-<button class="active" data-tab="today">Today</button><button data-tab="study">Verse Study</button><button data-tab="kabbalah">Kabbalistic Lens</button><button data-tab="prayer">Prayer Journal</button>
+<button class="active" data-tab="today">Today</button><button data-tab="study">Verse Study</button><button data-tab="prayer">Prayer Journal</button>
 </nav>
 <main>
 <section class="section active" id="today">
@@ -71,9 +71,7 @@ input,textarea{min-width:0;max-width:100%;font-size:16px}
 <label for="passage">Bible reference</label><input id="passage" type="text" placeholder="Example: John 15:5 or Proverbs 3:5-6">
 <button class="btn primary" onclick="studyPrompt('observe')">What does it say?</button> <button class="btn" onclick="studyPrompt('meaning')">What does it mean?</button> <button class="btn" onclick="studyPrompt('apply')">How can I apply it?</button>
 <div class="card" id="studyout" style="display:none"></div></div></section>
-<section class="section" id="kabbalah"><h2>Kabbalistic Explanation</h2>
-<div class="card"><div class="eyebrow">Today's verse</div><p id="kabbalahdailyref" class="muted"></p><p id="kabbalahdailytext" class="quote"></p><p id="kabbalahdailymeaning"></p><p class="muted">A reflective interpretation through concepts found in Jewish Kabbalistic thought, not Catholic doctrine or a claim of authoritative traditional commentary on the verse.</p></div>
-</section>
+
 <section class="section" id="prayer"><h2>Prayer Journal</h2><div class="card"><label for="prayertext">Write your prayer or reflection</label><textarea id="prayertext" placeholder="Dear Lord..."></textarea><button class="btn primary" onclick="savePrayer()">Save prayer</button><div id="prayers"></div></div></section>
 
 
@@ -313,9 +311,6 @@ async function renderDaily(d=selectedDailyDate()){
  refEl.textContent=item.r+" · World English Bible (WEB)";
  document.getElementById("dailyreflection").textContent="Loading the biblical meaning…";
  document.getElementById("dailykabbalah").textContent="Loading verse-based reflection…";
- document.getElementById("kabbalahdailyref").textContent=item.r+" · World English Bible (WEB)";
- document.getElementById("kabbalahdailytext").textContent="Today’s verse: "+item.r;
- document.getElementById("kabbalahdailymeaning").textContent="Loading verse-based reflection…";
  document.getElementById("dailypractice").textContent="Preparing an application from today’s verse…";
  document.getElementById("dailyprayer").textContent="Preparing a prayer from today’s verse…";
  document.getElementById("dailywisdom").textContent="Preparing wisdom from today’s verse…";
@@ -325,10 +320,8 @@ async function renderDaily(d=selectedDailyDate()){
   if(renderId!==dailyRenderSequence)return;
   verseEl.textContent=data.text.trim();
   document.getElementById("dailyreflection").textContent=biblicalMeaning(data.text,item.r);
-  document.getElementById("kabbalahdailytext").textContent=data.text.trim();
   const lens=kabbalisticLens(data.text,item.r);
   document.getElementById("dailykabbalah").textContent=lens;
-  document.getElementById("kabbalahdailymeaning").textContent=lens;
   const guidance=verseGuidance(data.text,item.r);
   document.getElementById("dailypractice").textContent=guidance.action;
   document.getElementById("dailyprayer").textContent=guidance.prayer;
@@ -344,8 +337,6 @@ async function renderDaily(d=selectedDailyDate()){
    document.getElementById("dailyreflection").textContent=biblicalMeaning(cached,item.r);
    const lens=kabbalisticLens(cached,item.r);
    document.getElementById("dailykabbalah").textContent=lens;
-   document.getElementById("kabbalahdailytext").textContent=cached;
-   document.getElementById("kabbalahdailymeaning").textContent=lens;
    document.getElementById("dailypractice").textContent=guidance.action;
    document.getElementById("dailyprayer").textContent=guidance.prayer;
    document.getElementById("dailywisdom").textContent="“"+guidance.wisdom+"”";
